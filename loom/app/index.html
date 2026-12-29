@@ -14,10 +14,51 @@ html, body, #app { margin: 0; width: 100%; height: 100%; overflow: hidden; backg
 #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center;
   background: #000; color: #96959c; font: 16px/1.5 system-ui, sans-serif }
 #loading p { margin: 0; max-width: 28em }
+@font-face { font-family: Barlow; font-weight: 500; src: url(composeResources/com.example.loom8control.resources/font/barlow_semi_condensed_medium.ttf) }
+@font-face { font-family: Barlow; font-weight: 700; src: url(composeResources/com.example.loom8control.resources/font/barlow_semi_condensed_bold.ttf) }
+#handheld { position: fixed; inset: 0; overflow: auto; display: grid; place-items: center; padding: 20px; box-sizing: border-box; font: 500 18px/1.45 Barlow, system-ui, sans-serif }
+#handheld:focus { outline: none }
+#handheld[hidden] { display: none }
+#handheld > div { box-sizing: border-box; width: 100%; max-width: 380px; padding: 28px 26px 26px; border: 2px solid #3a3a42; border-radius: 18px; background: #1a1d21; color: #b4b3ba }
+#handheld svg { display: block; width: 132px; margin-bottom: 20px }
+#handheld h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; line-height: 1.15; color: #ebebee }
+#handheld p { margin: 0 0 22px }
+#handheld a { display: block; padding: 13px; border-radius: 10px; background: #28ccc0; color: #101014; font-weight: 700; font-size: 20px; line-height: 1.2; text-align: center; text-decoration: none }
+#handheld a:focus-visible { outline: 3px solid #ebebee; outline-offset: 3px }
 </style>
 <div id="app"></div>
 <div id="loading"><p>Loading LOOM-8 Control…</p></div>
+<div id="handheld" role="alertdialog" aria-modal="true" aria-labelledby="get" aria-describedby="why" tabindex="-1" hidden>
+  <div>
+    <svg viewBox="0 0 132 12" aria-hidden="true"><rect width="12" height="12" rx="3" fill="#ff5caa"/><rect x="17" width="12" height="12" rx="3" fill="#28ccc0"/><rect x="34" width="12" height="12" rx="3" fill="#f4c83c"/><rect x="51" width="12" height="12" rx="3" fill="#6898ff"/><rect x="68" width="12" height="12" rx="3" fill="#ff8840"/><rect x="85" width="12" height="12" rx="3" fill="#28af50"/><rect x="102" width="12" height="12" rx="3" fill="#b288ff"/><rect x="119" width="12" height="12" rx="3" fill="#d6b088"/></svg>
+    <h1 id="get">Use the app instead</h1>
+    <p id="why"></p>
+    <a href="https://gabrii.com/loom/#app">Get the app</a>
+  </div>
+</div>
 <script>
+// Which phone or tablet this is, or "" on a computer, by what the browser says it is, how many fingers its screen takes and
+// whether a finger is what it is used with. An iPad says that it's a Mac, whose screens take none, and an Android tablet that
+// asks for computers' pages that it's Linux. (tests/host/browser_app_page_test.mjs)
+function handheld(agent, fingers, byFinger) {
+  if (/Android/.test(agent) || /X11; Linux/.test(agent) && fingers > 0 && byFinger) return "Android";
+  if (/iPhone|iPod/.test(agent)) return "iPhone";
+  if (/iPad/.test(agent) || /Macintosh/.test(agent) && fingers > 0) return "iPad";
+  return "";
+}
+// There the app is what to use, and this one isn't even loaded
+const device = handheld(navigator.userAgent, navigator.maxTouchPoints, matchMedia("(pointer: coarse)").matches);
+if (device) {
+  document.getElementById("why").textContent = "In a browser, LOOM-8 Control is only for computers. " +
+    (device === "Android" ? "For Android phones and tablets there is an app." : `For the ${device} there is an app.`);
+  document.getElementById("loading").remove();
+  document.getElementById("handheld").hidden = false;
+  document.getElementById("handheld").focus();
+} else {
+  const app = document.createElement("script");
+  app.src = "loom8control.js";
+  document.body.append(app);
+}
 // The right button holds a pad
 addEventListener("contextmenu", e => e.preventDefault());
 // A browser that can't run it says so here, not with a black page
@@ -26,7 +67,7 @@ for (const wrong of ["error", "unhandledrejection"]) addEventListener(wrong, () 
   if (p) p.textContent = "LOOM-8 Control didn't start. It needs a newer browser: a current Chrome or Edge can link to the FM-1 too.";
 });
 // Kept in the browser, so that it opens without a network too (sw.js)
-if ("serviceWorker" in navigator) addEventListener("load", () => setTimeout(async () => {
+if (!device && "serviceWorker" in navigator) addEventListener("load", () => setTimeout(async () => {
   await navigator.serviceWorker.register("sw.js");
   const kept = await caches.open("loom8control");
   const used = [location.href.split(/[?#]/)[0], ...performance.getEntriesByType("resource").map(e => e.name).filter(n => n.startsWith("http"))];
@@ -34,5 +75,4 @@ if ("serviceWorker" in navigator) addEventListener("load", () => setTimeout(asyn
   for (const url of used) if (!await kept.match(url)) await kept.add(url).catch(() => {});
 }, 4000));
 </script>
-<script src="loom8control.js"></script>
 </html>
