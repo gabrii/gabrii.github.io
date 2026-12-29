@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>LOOM-8 Control</title>
+<!-- Nothing comes from, or goes to, another server: Compose would fetch a letter it has no font for from Google's -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play and edit LOOM-8 on the M-VAVE FM-1 from the browser, with an Akai APC Key 25 mk2 or without one.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="app.webmanifest">
+<style>
+html, body, #app { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; touch-action: none; user-select: none }
+#loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center;
+  background: #000; color: #96959c; font: 16px/1.5 system-ui, sans-serif }
+#loading p { margin: 0; max-width: 28em }
+</style>
+<div id="app"></div>
+<div id="loading"><p>Loading LOOM-8 Control…</p></div>
+<script>
+// The right button holds a pad
+addEventListener("contextmenu", e => e.preventDefault());
+// A browser that can't run it says so here, not with a black page
+for (const wrong of ["error", "unhandledrejection"]) addEventListener(wrong, () => {
+  const p = document.querySelector("#loading p");
+  if (p) p.textContent = "LOOM-8 Control didn't start. It needs a newer browser: a current Chrome or Edge can link to the FM-1 too.";
+});
+// Kept in the browser, so that it opens without a network too (sw.js)
+if ("serviceWorker" in navigator) addEventListener("load", () => setTimeout(async () => {
+  await navigator.serviceWorker.register("sw.js");
+  const kept = await caches.open("loom8control");
+  const used = [location.href.split(/[?#]/)[0], ...performance.getEntriesByType("resource").map(e => e.name).filter(n => n.startsWith("http"))];
+  for (const old of await kept.keys()) if (old.url.endsWith(".wasm") && !used.includes(old.url)) await kept.delete(old);
+  for (const url of used) if (!await kept.match(url)) await kept.add(url).catch(() => {});
+}, 4000));
+</script>
+<script src="loom8control.js"></script>
+</html>
