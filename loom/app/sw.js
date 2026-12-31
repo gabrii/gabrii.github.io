@@ -7,7 +7,7 @@ addEventListener("fetch", e => {
 async function answer(request) {
   const kept = await caches.open("loom8control");
   const old = await kept.match(request, { ignoreSearch: true });
-  if (old && request.url.endsWith(".wasm")) return old; // (its name is another when what is in it is)
+  if (old && /\/[0-9a-f]{16,}\.wasm$/.test(request.url)) return old; // (its name is another when what is in it is)
   try {
     const fresh = await fetch(request);
     if (fresh.ok) await kept.put(request, fresh.clone());
