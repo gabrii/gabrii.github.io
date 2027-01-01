@@ -1,0 +1,323 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0
+     The privacy policy of the app and of this site, which the stores and the app's Settings link to. tools/make_installer_pages.py
+     fills in {{...}}: the header, the footer and most of the styles are index.html's. What it says has to stay true: what the app
+     keeps is in LoomConfig.kt, what it may do in clients/android/app/src/main/AndroidManifest.xml. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy of LOOM-8 Control</title>
+<meta name="description" content="The LOOM-8 Control app and this site collect nothing about you: no account, no ads, no analytics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%225%22%20height%3D%2224%22%20rx%3D%222.5%22%20fill%3D%22%23ff5caa%22/%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%225%22%20height%3D%2224%22%20rx%3D%222.5%22%20fill%3D%22%2328ccc0%22/%3E%3Crect%20x%3D%2217%22%20y%3D%224%22%20width%3D%225%22%20height%3D%2224%22%20rx%3D%222.5%22%20fill%3D%22%23f4c83c%22/%3E%3Crect%20x%3D%2224%22%20y%3D%224%22%20width%3D%225%22%20height%3D%2224%22%20rx%3D%222.5%22%20fill%3D%22%236898ff%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root { --ground: #f4f3f1; --card: #ffffff; --rule: #dcdbd8; --muted: #5f5f67; --ink: #1c1c20; --accent: #b0285f; --weft: #cbcac5;
+          --bad: #b3261e; --focus: #2f5f9a; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --ground: #101014; --card: #18181e; --rule: #2e2e36; --muted: #a2a2aa; --ink: #ebebee;
+          --accent: #ff5caa; --weft: #34343c; --bad: #ff8a80; --focus: #8fb4e0; color-scheme: dark; } }
+  /* the FM-1's screen: black, whatever the theme */
+  .screen { --ground: #000000; --card: #141418; --rule: #34343c; --muted: #a2a2aa; --ink: #ebebee; --accent: #ff5caa; --weft: #3a3a40; --focus: #8fb4e0;
+            background: #000; color: var(--ink); color-scheme: dark; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 "Barlow", "Helvetica Neue", Arial, sans-serif; }
+  .in { max-width: 68rem; margin: 0 auto; padding-inline: 24px; }
+  h1, h2, h3, .tag, .brand, .store b { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; font-weight: 700; line-height: 1.1; text-wrap: balance; }
+  h1 { font-size: 2.5rem; margin: 0 0 1rem; }
+  h2 { font-size: clamp(2.2rem, 5vw, 3rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.65rem; margin: 0 0 .6rem; display: flex; align-items: center; gap: .7rem; }
+  p { margin: 0 0 1rem; text-wrap: pretty; }
+  a { color: var(--accent); text-underline-offset: .15em; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .nb { white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .small { font-size: .95rem; color: var(--muted); }
+
+  .top { position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--rule); }
+  .top .in { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 2rem; padding-block: .95rem; }
+  .brand { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.45rem; line-height: 1; color: var(--ink); text-decoration: none; }
+  .brand svg { height: 1.4rem; width: auto; }
+  .control { font-family: "Barlow", sans-serif; font-weight: 400; letter-spacing: .09em; margin-left: .12em; color: var(--muted); }
+  .top nav { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; margin-left: auto; font-weight: 600; font-size: 1rem; }
+  .top nav a { color: var(--muted); text-decoration: none; padding-block: .2rem; }
+  .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+
+  /* the title in the drawing's free corner; on a narrower page over it */
+  .hero { display: grid; padding-block: 2.2rem 1.8rem; }
+  .hero > * { grid-area: 1 / 1; }
+  .pitch { align-self: start; max-width: 36rem; }
+  .wide { margin-top: 2.5rem; }                                                  /* (the title's three lines and the date end over its wires) */
+  .star { text-decoration: none; padding-inline: .08em; }
+  /* the title's last word and the device with the app in the drawing, which the script changes together: all in one place, one shown */
+  .words { display: inline-block; position: relative; min-width: 3.4em; }           /* (the longest one's width, for the title to stay as it is) */
+  .words b { display: inline-block; position: absolute; left: 0; top: 0; font: inherit; color: var(--c); translate: 0 .25em; }
+  .words .now { position: static; }                                               /* (in the line, for it to be copied without a break) */
+  .words b, .bridge { opacity: 0; visibility: hidden; transition: opacity .4s, translate .4s, visibility .4s; }
+  .words .now, .bridge.now { opacity: 1; visibility: visible; translate: 0; }
+  /* (it lies over the text: the mouse goes through it, to the text's links and to select it) */
+  .mockup { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-select: none; }
+  .tall { display: none; }
+  .mockup text, .device text { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; }
+  .pad { opacity: .16; }
+  .pad.on { opacity: 1; }
+  .press.on { fill: #ebebee; }
+  .hero .lede { font-size: 1.125rem; line-height: 1.5; color: var(--muted); max-width: 32rem; }
+  /* as it plays, the threads are dim, and those in use lit over them; a key's shows only then */
+  .threads path { opacity: var(--threads, 1); }
+  .threads path[data-key] { opacity: 0; }
+  .threads path.lit { opacity: 1; }
+  .updated { display: inline-block; border: 1px solid var(--rule); border-radius: 2rem; padding: .3rem 1rem; font-size: .95rem; color: var(--muted); text-decoration: none; }
+  .updated:hover { color: var(--ink); border-color: var(--muted); }
+  /* four bars on the eight tracks, played by the script at the end */
+  .cloth { position: relative; height: 100px; overflow: hidden; }
+  .cloth svg { display: block; width: 100%; height: 100%; }
+  .playing .cloth::after { content: ""; position: absolute; inset: 0; mix-blend-mode: overlay;
+                           background: linear-gradient(90deg, #fff 20px, transparent 20px) var(--at) 0 / 1280px 100% repeat-x; }
+
+  .cols { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 5rem; }
+  .side { align-self: start; position: sticky; top: .5rem; padding-top: 5.5rem; }
+  .side > :last-child { margin-bottom: 0; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; }
+  .steps > li > div:last-child { align-self: start; padding-bottom: 3.6rem; }
+  .steps > li:first-child > div:last-child { padding-top: 5.5rem; }
+  .steps > li:last-child > div:last-child { padding-bottom: 5.5rem; }
+  /* the warp runs down all the steps, from the cloth above them to the section below; each brings its own thread over the weft */
+  .warp { display: flex; gap: 6px; }
+  .warp i { width: 6px; background: repeating-linear-gradient(var(--weft) 0 8px, var(--ground) 8px 16px); }
+  .warp i:nth-child(even) { background-position-y: 8px; }
+  .warp i.on, .done .warp i { background-image: repeating-linear-gradient(var(--c) 0 8px, var(--ground) 8px 16px); }
+  .tag { flex: none; width: 2.5rem; height: 1.75rem; border-radius: 1rem; display: grid; place-items: center; font-size: 1.15rem; color: #101014; background: var(--track); }
+  .button, button { font: 600 1.0625rem/1.2 "Barlow", "Helvetica Neue", Arial, sans-serif; display: inline-block; border: 0; border-radius: 10px;
+                    padding: .85rem 1.3rem; background: var(--track, #ff5caa); color: #101014; text-decoration: none; cursor: pointer; }
+  .button:hover, button:hover { filter: brightness(1.08); }
+  button:disabled { background: var(--rule); color: var(--muted); cursor: default; filter: none; }
+  .plain { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--rule); }
+  .plain:hover { box-shadow: inset 0 0 0 2px var(--muted); }
+  .pair { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.3rem 0 1rem; }
+  progress { display: block; width: 100%; height: 10px; margin: 1.1rem 0 .6rem; appearance: none; border: 0; border-radius: 5px; background: var(--rule); overflow: hidden; }
+  progress::-webkit-progress-bar { background: var(--rule); }
+  progress::-webkit-progress-value { background: var(--track); border-radius: 5px; }
+  progress::-moz-progress-bar { background: var(--track); border-radius: 5px; }
+  progress:indeterminate { background: linear-gradient(90deg, var(--rule), var(--track), var(--rule)) 0 / 200% 100%; animation: wait 1.6s linear infinite; }
+  progress:indeterminate::-webkit-progress-bar { background: none; }
+  @keyframes wait { to { background-position: -200% 0; } }
+  .status:empty, .alert:empty { display: none; }
+  .status, .alert { margin: .9rem 0 0; }
+  .status { font-variant-numeric: tabular-nums; }
+  .alert { color: var(--bad); }
+  #ports { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: .9rem 0 0; padding: 0; }
+  .later { margin-top: 1.6rem; font-size: .95rem; color: var(--muted); }
+
+  .app { padding-block: 5.5rem; }
+  .app .in { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 3rem 5rem; align-items: center; }
+  /* one phone behind the other, on their sides: the iPhone's island and the Android's camera at the left */
+  .phones { display: grid; }
+  .phone { grid-area: 1 / 1; align-self: start; position: relative; width: 86%; border: 2px solid #4a4a52; border-radius: 34px; background: #000; padding: 12px 18px 12px 46px; box-shadow: 0 0 0 6px #141418, 0 0 0 8px #34343c; }
+  .phone img { display: block; width: 100%; height: auto; }
+  .phone::before { content: ""; position: absolute; left: 16px; top: 50%; translate: 0 -50%; background: #26262c; border-radius: 10px; }
+  .iphone { margin: 8px 0 0 8px; border-radius: 40px; }
+  .iphone::before { width: 16px; height: 62px; }
+  .android { border-radius: 26px; justify-self: end; margin: 34% 8px 8px 0; }
+  .android::before { width: 14px; height: 14px; }
+  .stores { display: grid; gap: 12px; margin-top: 1.6rem; }
+  .store { display: flex; align-items: center; gap: .95rem; border-radius: 12px; padding: .75rem 1.2rem .85rem; font-size: .95rem; line-height: 1.35; text-decoration: none; }
+  .store svg { flex: none; width: 2rem; height: 2rem; fill: none; }
+  .store b { display: block; font-size: 1.5rem; }
+  a.store { background: #28ccc0; color: #101014; }
+  a.store:hover { filter: brightness(1.08); }
+
+  /* three kinds of devices, one under the other, each with its name where the other sections have theirs */
+  .devices { padding-block: 5.5rem 4.5rem; }
+  .kind { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.6rem 5rem; padding-block: 2.6rem; border-top: 1px solid var(--rule); }
+  .devices h2 { margin-bottom: 2.2rem; }
+  .kind h3 { margin: 0 0 .5rem; }
+  .kind h3 + p { margin: 0; color: var(--muted); max-width: 17rem; }
+  .list { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 2.2rem; }
+  .device { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+  .device h4 { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; font-size: 1.2rem; line-height: 1.3; margin: 0; }
+  .device h4 a { color: inherit; text-decoration-color: var(--muted); text-decoration-thickness: 1px; }
+  .device h4 a:hover { text-decoration-color: currentColor; }
+  .device p { margin: .2rem 0 .9rem; color: var(--muted); font-size: 1rem; line-height: 1.45; }
+  .device svg { grid-row: 3; display: block; width: 100%; max-width: var(--w); height: auto; }
+  .device h4 + svg { margin-top: .9rem; }
+  .ports { display: flex; gap: 4px; }
+  .ports > * { padding: 0 .32rem; border: 1px solid var(--muted); border-radius: 4px; font-size: .7rem; font-weight: 400; line-height: 1.1rem; letter-spacing: .07em; text-decoration: none; }
+  .list > :nth-child(n+3) { margin-top: 2.4rem; }
+  .free h4 { color: var(--muted); }
+  .free div { grid-row: 3; box-sizing: border-box; max-width: var(--w); display: grid; place-items: center; border: 2px dashed var(--muted); border-radius: 14px; color: var(--muted); font: 700 2.4rem/1 "Barlow Semi Condensed", "Barlow", sans-serif; }
+  /* its text starts where the devices do */
+  .wanted { display: grid; grid-template-columns: calc(15rem - 2px) minmax(0, 1fr); align-items: center; gap: .6rem 5rem; padding: 1.6rem 2rem; border: 2px dashed var(--muted); border-radius: 20px; }
+  .wanted h3, .wanted p { margin: 0; }
+
+  footer p { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--rule); padding-block: 1.6rem 3.5rem; margin: 0; }
+
+  dialog { width: min(30rem, calc(100vw - 32px)); border: 1px solid var(--rule); border-radius: 16px; padding: 1.6rem; background: var(--card); color: var(--ink); --track: #f4c83c; }
+  dialog:focus-visible { outline: none; }
+  dialog::backdrop { background: rgb(0 0 0 / .6); }
+  dialog h2 { font-size: 1.5rem; }
+  .row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 1.4rem; }
+  fieldset { border: 0; margin: 1.3rem 0; padding: 0; display: grid; gap: 10px; }
+  fieldset label { display: flex; gap: .8rem; align-items: start; padding: .8rem 1rem; border: 1px solid var(--rule); border-radius: 12px; cursor: pointer; }
+  fieldset label:has(:checked) { border-color: var(--track); }
+  fieldset input { flex: none; width: 1.1rem; height: 1.1rem; margin: .25rem 0 0; accent-color: var(--track); }
+  fieldset b { display: block; }
+  fieldset:disabled label { cursor: default; }
+  /* joining the beta: on a computer the invite's code to scan, on the iPhone itself buttons. (The padding is the form's, for a
+     press on the dialog itself to be one outside it) */
+  #testflight { padding: 0; --track: #28ccc0; }
+  #testflight form { padding: 1.6rem; }
+  .join { list-style: none; display: grid; gap: 1.2rem; margin: 1.4rem 0 0; padding: 0; }
+  .join li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .9rem; }
+  .join p { margin: 0; text-wrap: balance; }
+  .join a { overflow-wrap: anywhere; }
+  .join svg { display: block; width: 10rem; height: auto; margin-top: .8rem; border: 1px solid var(--rule); border-radius: 10px; }
+  .join .button, .join .there { display: none; }
+  .join .button { margin-top: .7rem; }
+  @media (hover: none) and (pointer: coarse) { .join .button { display: inline-block; } .join .there { display: block; } .join .here { display: none; }
+    html:has(dialog[open]) { overflow: hidden; } }
+
+  /* the FM-1's screen at any size: the banner under the drawing */
+  .sharp { display: grid; grid-template-columns: 21rem minmax(0, 1fr); align-items: center; gap: 2rem 4rem; padding-block: 2.6rem 4rem; }
+  .sharp p { color: var(--muted); }
+  /* the FM-1's screen, as sharp as this one (screens.js). The font: ASCII from the app's own file (clients/shared, SIL OFL 1.1: fonts/OFL.txt) */
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; font-display: swap; src: url(../BarlowSemiCondensed-500.woff2) format("woff2"); }
+  .demo { min-width: 0; }
+  .glass { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--rule); border-radius: 16px; background: #000; cursor: grab;
+           touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .glass.moving { cursor: grabbing; }
+  .glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .split { position: absolute; top: 0; bottom: 0; left: 50%; width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; }
+  .split::before { content: ""; position: absolute; inset: 0 21px; background: #ebebee; }
+  .split::after { content: "◂ ▸"; position: absolute; left: 0; bottom: 3.6rem; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center;
+                  background: #ebebee; color: #101014; font: 600 1rem/1 "Barlow", Arial, sans-serif; letter-spacing: -.05em; }
+  .split:focus-visible { outline: none; }
+  .split:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .side-a, .side-b { position: absolute; bottom: .8rem; padding: .25rem .75rem; border-radius: 1rem; background: rgb(0 0 0 / .78); font-size: .95rem; line-height: 1.4; pointer-events: none; }
+  .side-a { left: .8rem; }
+  .side-b { right: .8rem; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; margin-top: .9rem; }
+  .under label { display: flex; flex: 1 1 8rem; min-width: 0; align-items: center; gap: .8rem; }
+  .zoom { flex: 1; min-width: 3rem; height: 1.5rem; margin: 0; accent-color: #ff5caa; cursor: pointer; }
+  .under output { min-width: 3em; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .under button, .tabs button { padding: .5rem 1rem; font-size: 1rem; }
+  .pause { min-width: 5.2rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: .9rem; }
+  .tabs [aria-pressed=false] { background: none; color: var(--muted); box-shadow: inset 0 0 0 1px var(--rule); }
+  .tabs [aria-pressed=false]:hover { color: var(--ink); }
+  @media (max-width: 44rem) { .glass { aspect-ratio: 1; } .side-a, .side-b { font-size: .85rem; } }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } progress:indeterminate { animation: none; } }
+  @media (max-width: 66rem) {
+    .hero { gap: 2.4rem; }
+    .hero > * { grid-area: auto; }
+    .pitch { max-width: 40rem; }
+    .wide { display: none; }
+    .tall { display: block; max-width: 46rem; }
+  }
+  @media (max-width: 60rem) {
+    .cols, .app .in { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    .sharp { grid-template-columns: minmax(0, 1fr); padding-block: 1.6rem 3rem; }
+    .sharp > div:first-child { max-width: 40rem; }
+    .side { position: static; }
+    .steps > li:first-child > div:last-child { padding-top: 0; }
+    .stores { grid-template-columns: 1fr 1fr; }
+    .store:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .kind { grid-template-columns: minmax(0, 1fr); }
+    .kind h3 + p { max-width: none; }
+    .wanted { grid-template-columns: 15rem minmax(0, 1fr); gap: .6rem 2.5rem; }
+  }
+  @media (max-width: 58rem) { .top .in { column-gap: 1rem; } .top nav { column-gap: .9rem; } }   /* (the links beside the name as long as they fit, then under it) */
+  @media (max-width: 52.7rem) { .top nav { margin-left: 0; } }
+  @media (max-width: 44rem) {
+    .in { padding-inline: 20px; }
+    .top { position: static; }
+    .top nav { gap: .1rem 1.15rem; }
+    html { scroll-padding-top: 1rem; }
+    .hero { padding-block: 2.2rem; }
+    h1 { font-size: 2.2rem; }
+    .phone { padding: 7px 12px 7px 28px; border-radius: 22px; }
+    .iphone { border-radius: 26px; }
+    .android { border-radius: 18px; }
+    .phone::before { left: 9px; }
+    .iphone::before { width: 10px; height: 36px; }
+    .android::before { width: 9px; height: 9px; }
+    .side, .app, .devices { padding-top: 3.5rem; }
+    .app { padding-bottom: 3.5rem; }
+    .steps > li { gap: 1.2rem; }
+    .kind { padding-block: 2rem; }
+    .list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .list > .device + .device { margin-top: 1.8rem; }
+    .free { display: none; }
+    .wanted { grid-template-columns: minmax(0, 1fr); padding: 1.3rem 1.4rem; }
+    .warp i:not(.on) { display: none; }
+    .warp i:nth-child(even) { background-position-y: 0; }
+    .steps > li > div:last-child { padding-bottom: 2.8rem; }
+    .steps > li:last-child > div:last-child { padding-bottom: 3.5rem; }
+    h3 { font-size: 1.45rem; }
+  }
+  @media (max-width: 26rem) { .pair .button, .pair button { width: 100%; text-align: center; } }
+  @media (max-width: 30rem) { .stores { grid-template-columns: minmax(0, 1fr); } }
+  .policy { padding-block: 4rem 5rem; }
+  .policy h1 { font-size: clamp(2.5rem, 6vw, 3.6rem); }
+  .policy h2 { font-size: 1.65rem; margin: 2.8rem 0 .6rem; }
+  .policy :is(p, ul) { max-width: 42rem; }
+  .policy .lede { font-size: 1.2rem; line-height: 1.5; }
+  .policy ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .policy li { margin-bottom: .5rem; }
+  @media (max-width: 44rem) { .policy { padding-block: 2.6rem 3.5rem; } }
+</style>
+</head>
+<body>
+<header class="top screen">
+  <div class="in">
+    <a class="brand" href="../"><svg viewBox="0 0 53 24" aria-hidden="true"><rect x="0" y="3" width="4" height="3" fill="#ff5caa"/><rect x="0" y="9" width="4" height="3" fill="#ff5caa"/><rect x="0" y="15" width="4" height="3" fill="#ff5caa"/><rect x="0" y="21" width="4" height="3" fill="#ff5caa"/><rect x="7" y="0" width="4" height="3" fill="#28ccc0"/><rect x="7" y="6" width="4" height="3" fill="#28ccc0"/><rect x="7" y="12" width="4" height="3" fill="#28ccc0"/><rect x="7" y="18" width="4" height="3" fill="#28ccc0"/><rect x="14" y="3" width="4" height="3" fill="#f4c83c"/><rect x="14" y="9" width="4" height="3" fill="#f4c83c"/><rect x="14" y="15" width="4" height="3" fill="#f4c83c"/><rect x="14" y="21" width="4" height="3" fill="#f4c83c"/><rect x="21" y="0" width="4" height="3" fill="#6898ff"/><rect x="21" y="6" width="4" height="3" fill="#6898ff"/><rect x="21" y="12" width="4" height="3" fill="#6898ff"/><rect x="21" y="18" width="4" height="3" fill="#6898ff"/><rect x="28" y="3" width="4" height="3" fill="#ff8840"/><rect x="28" y="9" width="4" height="3" fill="#ff8840"/><rect x="28" y="15" width="4" height="3" fill="#ff8840"/><rect x="28" y="21" width="4" height="3" fill="#ff8840"/><rect x="35" y="0" width="4" height="3" fill="#28af50"/><rect x="35" y="6" width="4" height="3" fill="#28af50"/><rect x="35" y="12" width="4" height="3" fill="#28af50"/><rect x="35" y="18" width="4" height="3" fill="#28af50"/><rect x="42" y="3" width="4" height="3" fill="#b288ff"/><rect x="42" y="9" width="4" height="3" fill="#b288ff"/><rect x="42" y="15" width="4" height="3" fill="#b288ff"/><rect x="42" y="21" width="4" height="3" fill="#b288ff"/><rect x="49" y="0" width="4" height="3" fill="#d6b088"/><rect x="49" y="6" width="4" height="3" fill="#d6b088"/><rect x="49" y="12" width="4" height="3" fill="#d6b088"/><rect x="49" y="18" width="4" height="3" fill="#d6b088"/></svg><span><span class="nb">LOOM-8</span> <span class="control">CONTROL</span></span></a>
+    <nav aria-label="LOOM-8 Control"><a href="../features/">Features</a><a href="../#install">Install</a><a href="../#app">App</a><a href="../samples/">Samples</a><a href="../backup/">Backup</a><a href="../manual/">Manual</a><a href="../changes/">What's new</a><a href="https://github.com/gabrii/fm1-loom-control">Source</a></nav>
+  </div>
+</header>
+<main class="in policy">
+  <h1>Privacy policy</h1>
+  <p class="lede"><span class="nb">LOOM-8</span> Control collects nothing about you. There is no account, no advertising and no analytics, in the app or on this site, and nothing about you is sold or shared.</p>
+  <p class="small">This is the privacy policy of the <span class="nb">LOOM-8</span> Control app, on Android, iPhone, iPad and in a browser, and of the site gabrii.com/loom. In force since January 1, 2027.</p>
+
+  <h2>What the app sends</h2>
+  <p>The app talks to your <span class="nb">FM-1</span>, over Bluetooth or a USB cable, and to your APC Key 25 MK2, over USB. What it sends them is music: notes, knobs, steps and lights. It goes straight from your device to theirs, with no server in between. The app sends nothing to its developer or to anybody else. On Android it doesn't even ask for access to the internet.</p>
+
+  <h2>What the app keeps</h2>
+  <p>On your device only: your settings in the app, and the name and Bluetooth address of the last <span class="nb">FM-1</span> it was linked to, so that it finds it again. Your projects, presets and samples stay on the <span class="nb">FM-1</span>.</p>
+  <p>If you let Android or iOS back up your apps, these settings can be part of that backup, in your own Google or Apple account.</p>
+  <p>To delete them, uninstall the app or clear its data. In a browser, clear the data of the site gabrii.com.</p>
+
+  <h2>What the app asks you to allow</h2>
+  <ul>
+    <li><b>Bluetooth, or nearby devices:</b> to find your <span class="nb">FM-1</span> and link to it.</li>
+    <li><b>Location, on older Android versions only:</b> they ask for it before any app may look for Bluetooth devices. The app never reads where you are.</li>
+    <li><b>Notifications, on Android:</b> to show that the app keeps the <span class="nb">FM-1</span> and the APC linked while it is in the background, and to stop it from there.</li>
+    <li><b>MIDI, in a browser:</b> to reach the <span class="nb">FM-1</span> and the APC on their USB cables.</li>
+  </ul>
+
+  <h2>The stores</h2>
+  <p>Google Play and Apple's TestFlight and App Store have privacy policies of their own. Depending on your device's settings, they give the developer crash reports and numbers such as how many people installed the app, without saying who they are. If you send feedback in TestFlight, the developer gets what you put in it.</p>
+
+  <h2>This site</h2>
+  <ul>
+    <li>It sets no cookies and counts no visits. It remembers in your browser which USB port your <span class="nb">FM-1</span> is on and whether an install was under way, and the browser version of the app keeps its settings and its own files there.</li>
+    <li>Installing, backing up and restoring happen in your browser. A backup is saved as a file on your computer, and your projects and samples are never uploaded.</li>
+    <li>It is hosted by GitHub, which keeps visitors' IP addresses for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>).</li>
+    <li>The manual has a video from YouTube in it. Opening that page connects your browser to YouTube (<a href="https://policies.google.com/privacy">Google's privacy policy</a>).</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>The app is for everyone who plays an <span class="nb">FM-1</span>. It collects nothing from anybody, children included.</p>
+
+  <h2>Changes and questions</h2>
+  <p>If this changes, the new text and its date will be here first, and <a href="https://github.com/gabrii/fm1-loom-control/commits/loom-control/tools/installer_page/privacy.html">every earlier version</a> can be read on GitHub, where all of the app's source is too.</p>
+  <p>Write to <a href="mailto:me@gabrii.com">me@gabrii.com</a> with any question about this, or open <a href="https://github.com/gabrii/fm1-loom-control/issues">an issue on GitHub</a>, which everybody can read.</p>
+</main>
+<footer class="in">
+  <p>Install at your own risk. GPL-3.0-only, no warranty: <a href="https://github.com/gabrii/fm1-loom-control">source on GitHub</a>. <a href="./" aria-current="page">Privacy policy</a>. Built on top of <span class="nb">LOOM-8</span> by Charles Vestal, fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments). Not affiliated with <span class="nb">M-VAVE</span>, Akai or <span class="nb">LOOM-8</span>; <span class="nb">FM-1</span> and APC Key 25 are trademarks of their owners.</p>
+</footer>
+</body>
+</html>
