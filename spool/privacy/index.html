@@ -1,0 +1,470 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0
+     The privacy policy of the app and of this site, which the stores and the app's Settings link to. tools/make_installer_pages.py
+     fills in {{...}}: the header, the footer and most of the styles are index.html's. What it says has to stay true: what the app
+     keeps is in SpoolConfig.kt, what it may do in clients/android/app/src/main/AndroidManifest.xml. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy of SPOOL-8</title>
+<meta name="description" content="The SPOOL-8 app and this site collect nothing about you: no account, no ads, no analytics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%20-11.45%2053%2053%22%3E%3Cpath%20d%3D%22M0%2C7.1L0%2C2.65L0.05%2C2.13L0.2%2C1.64L0.45%2C1.18L0.78%2C0.78L1.18%2C0.45L1.64%2C0.2L2.13%2C0.05L2.65%2C0L2.65%2C0L4.22%2C0.01L5.8%2C0.05L7.37%2C0.11L8.94%2C0.19L10.52%2C0.29L12.09%2C0.41L13.66%2C0.55L15.24%2C0.69L16.81%2C0.84L18.38%2C1L19.96%2C1.16L21.53%2C1.31L23.1%2C1.45L24.68%2C1.59L26.25%2C1.71L27.82%2C1.81L29.4%2C1.89L30.97%2C1.95L32.55%2C1.99L34.12%2C2L35.69%2C1.99L37.27%2C1.95L38.84%2C1.89L40.41%2C1.81L41.99%2C1.71L43.56%2C1.59L45.13%2C1.45L46.71%2C1.31L48.28%2C1.16L49.85%2C1L51.43%2C0.84L53%2C0.69L53%2C2.19L51.43%2C2.34L49.85%2C2.5L48.28%2C2.66L46.71%2C2.81L45.13%2C2.95L43.56%2C3.09L41.99%2C3.21L40.41%2C3.31L38.84%2C3.39L37.27%2C3.45L35.69%2C3.49L34.12%2C3.5L32.55%2C3.49L30.97%2C3.45L29.4%2C3.39L27.82%2C3.31L26.25%2C3.21L24.68%2C3.09L23.1%2C2.95L21.53%2C2.81L19.96%2C2.66L18.38%2C2.5L16.81%2C2.34L15.24%2C2.19L13.66%2C2.05L12.09%2C1.91L10.52%2C1.79L8.94%2C1.69L7.37%2C1.61L5.8%2C1.55L4.22%2C1.51L2.65%2C1.5L2.65%2C1.5L2.43%2C1.52L2.21%2C1.59L2.01%2C1.69L1.84%2C1.84L1.69%2C2.01L1.59%2C2.21L1.52%2C2.43L1.5%2C2.65L1.5%2C7.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M2.5%2C26.1L2.5%2C27.45L2.55%2C27.97L2.7%2C28.46L2.95%2C28.92L3.28%2C29.32L3.68%2C29.65L4.14%2C29.9L4.63%2C30.05L5.15%2C30.1L7.1%2C30.1L7.1%2C28.6L5.15%2C28.6L4.93%2C28.58L4.71%2C28.51L4.51%2C28.41L4.34%2C28.26L4.19%2C28.09L4.09%2C27.89L4.02%2C27.67L4%2C27.45L4%2C26.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M9.5%2C10.1L9.5%2C8.75L9.55%2C8.23L9.7%2C7.74L9.95%2C7.28L10.28%2C6.88L10.68%2C6.55L11.14%2C6.3L11.63%2C6.15L12.15%2C6.1L14.1%2C6.1L14.1%2C7.6L12.15%2C7.6L11.93%2C7.62L11.71%2C7.69L11.51%2C7.79L11.34%2C7.94L11.19%2C8.11L11.09%2C8.31L11.02%2C8.53L11%2C8.75L11%2C10.1Z%22%20fill%3D%22%23ff5caa%22/%3E%3Cpath%20d%3D%22M16.5%2C26.1L16.5%2C27.45L16.55%2C27.97L16.7%2C28.46L16.95%2C28.92L17.28%2C29.32L17.68%2C29.65L18.14%2C29.9L18.63%2C30.05L19.15%2C30.1L21.1%2C30.1L21.1%2C28.6L19.15%2C28.6L18.93%2C28.58L18.71%2C28.51L18.51%2C28.41L18.34%2C28.26L18.19%2C28.09L18.09%2C27.89L18.02%2C27.67L18%2C27.45L18%2C26.1Z%22%20fill%3D%22%2328ccc0%22/%3E%3Cpath%20d%3D%22M23.5%2C10.1L23.5%2C8.75L23.55%2C8.23L23.7%2C7.74L23.95%2C7.28L24.28%2C6.88L24.68%2C6.55L25.14%2C6.3L25.63%2C6.15L26.15%2C6.1L28.1%2C6.1L28.1%2C7.6L26.15%2C7.6L25.93%2C7.62L25.71%2C7.69L25.51%2C7.79L25.34%2C7.94L25.19%2C8.11L25.09%2C8.31L25.02%2C8.53L25%2C8.75L25%2C10.1Z%22%20fill%3D%22%23f4c83c%22/%3E%3Cpath%20d%3D%22M30.5%2C26.1L30.5%2C27.45L30.55%2C27.97L30.7%2C28.46L30.95%2C28.92L31.28%2C29.32L31.68%2C29.65L32.14%2C29.9L32.63%2C30.05L33.15%2C30.1L35.1%2C30.1L35.1%2C28.6L33.15%2C28.6L32.93%2C28.58L32.71%2C28.51L32.51%2C28.41L32.34%2C28.26L32.19%2C28.09L32.09%2C27.89L32.02%2C27.67L32%2C27.45L32%2C26.1Z%22%20fill%3D%22%236898ff%22/%3E%3Cpath%20d%3D%22M37.5%2C10.1L37.5%2C8.75L37.55%2C8.23L37.7%2C7.74L37.95%2C7.28L38.28%2C6.88L38.68%2C6.55L39.14%2C6.3L39.63%2C6.15L40.15%2C6.1L42.1%2C6.1L42.1%2C7.6L40.15%2C7.6L39.93%2C7.62L39.71%2C7.69L39.51%2C7.79L39.34%2C7.94L39.19%2C8.11L39.09%2C8.31L39.02%2C8.53L39%2C8.75L39%2C10.1Z%22%20fill%3D%22%23ff8840%22/%3E%3Cpath%20d%3D%22M44.5%2C26.1L44.5%2C27.45L44.55%2C27.97L44.7%2C28.46L44.95%2C28.92L45.28%2C29.32L45.68%2C29.65L46.14%2C29.9L46.63%2C30.05L47.15%2C30.1L49.1%2C30.1L49.1%2C28.6L47.15%2C28.6L46.93%2C28.58L46.71%2C28.51L46.51%2C28.41L46.34%2C28.26L46.19%2C28.09L46.09%2C27.89L46.02%2C27.67L46%2C27.45L46%2C26.1Z%22%20fill%3D%22%2328af50%22/%3E%3Cpath%20d%3D%22M0%2C6.1L4%2C6.1L4%2C9.1L0%2C9.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M0%2C12.1L4%2C12.1L4%2C15.1L0%2C15.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M0%2C18.1L4%2C18.1L4%2C21.1L0%2C21.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M0%2C24.1L4%2C24.1L4%2C27.1L0%2C27.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M7%2C9.1L11%2C9.1L11%2C12.1L7%2C12.1Z%22%20fill%3D%22%23ff5caa%22/%3E%3Cpath%20d%3D%22M7%2C15.1L11%2C15.1L11%2C18.1L7%2C18.1Z%22%20fill%3D%22%23ff5caa%22/%3E%3Cpath%20d%3D%22M7%2C21.1L11%2C21.1L11%2C24.1L7%2C24.1Z%22%20fill%3D%22%23ff5caa%22/%3E%3Cpath%20d%3D%22M7%2C27.1L11%2C27.1L11%2C30.1L7%2C30.1Z%22%20fill%3D%22%23ff5caa%22/%3E%3Cpath%20d%3D%22M14%2C6.1L18%2C6.1L18%2C9.1L14%2C9.1Z%22%20fill%3D%22%2328ccc0%22/%3E%3Cpath%20d%3D%22M14%2C12.1L18%2C12.1L18%2C15.1L14%2C15.1Z%22%20fill%3D%22%2328ccc0%22/%3E%3Cpath%20d%3D%22M14%2C18.1L18%2C18.1L18%2C21.1L14%2C21.1Z%22%20fill%3D%22%2328ccc0%22/%3E%3Cpath%20d%3D%22M14%2C24.1L18%2C24.1L18%2C27.1L14%2C27.1Z%22%20fill%3D%22%2328ccc0%22/%3E%3Cpath%20d%3D%22M21%2C9.1L25%2C9.1L25%2C12.1L21%2C12.1Z%22%20fill%3D%22%23f4c83c%22/%3E%3Cpath%20d%3D%22M21%2C15.1L25%2C15.1L25%2C18.1L21%2C18.1Z%22%20fill%3D%22%23f4c83c%22/%3E%3Cpath%20d%3D%22M21%2C21.1L25%2C21.1L25%2C24.1L21%2C24.1Z%22%20fill%3D%22%23f4c83c%22/%3E%3Cpath%20d%3D%22M21%2C27.1L25%2C27.1L25%2C30.1L21%2C30.1Z%22%20fill%3D%22%23f4c83c%22/%3E%3Cpath%20d%3D%22M28%2C6.1L32%2C6.1L32%2C9.1L28%2C9.1Z%22%20fill%3D%22%236898ff%22/%3E%3Cpath%20d%3D%22M28%2C12.1L32%2C12.1L32%2C15.1L28%2C15.1Z%22%20fill%3D%22%236898ff%22/%3E%3Cpath%20d%3D%22M28%2C18.1L32%2C18.1L32%2C21.1L28%2C21.1Z%22%20fill%3D%22%236898ff%22/%3E%3Cpath%20d%3D%22M28%2C24.1L32%2C24.1L32%2C27.1L28%2C27.1Z%22%20fill%3D%22%236898ff%22/%3E%3Cpath%20d%3D%22M35%2C9.1L39%2C9.1L39%2C12.1L35%2C12.1Z%22%20fill%3D%22%23ff8840%22/%3E%3Cpath%20d%3D%22M35%2C15.1L39%2C15.1L39%2C18.1L35%2C18.1Z%22%20fill%3D%22%23ff8840%22/%3E%3Cpath%20d%3D%22M35%2C21.1L39%2C21.1L39%2C24.1L35%2C24.1Z%22%20fill%3D%22%23ff8840%22/%3E%3Cpath%20d%3D%22M35%2C27.1L39%2C27.1L39%2C30.1L35%2C30.1Z%22%20fill%3D%22%23ff8840%22/%3E%3Cpath%20d%3D%22M42%2C6.1L46%2C6.1L46%2C9.1L42%2C9.1Z%22%20fill%3D%22%2328af50%22/%3E%3Cpath%20d%3D%22M42%2C12.1L46%2C12.1L46%2C15.1L42%2C15.1Z%22%20fill%3D%22%2328af50%22/%3E%3Cpath%20d%3D%22M42%2C18.1L46%2C18.1L46%2C21.1L42%2C21.1Z%22%20fill%3D%22%2328af50%22/%3E%3Cpath%20d%3D%22M42%2C24.1L46%2C24.1L46%2C27.1L42%2C27.1Z%22%20fill%3D%22%2328af50%22/%3E%3Cpath%20d%3D%22M49%2C9.1L53%2C9.1L53%2C12.1L49%2C12.1Z%22%20fill%3D%22%23d6b088%22/%3E%3Cpath%20d%3D%22M49%2C15.1L53%2C15.1L53%2C18.1L49%2C18.1Z%22%20fill%3D%22%23d6b088%22/%3E%3Cpath%20d%3D%22M49%2C21.1L53%2C21.1L53%2C24.1L49%2C24.1Z%22%20fill%3D%22%23d6b088%22/%3E%3Cpath%20d%3D%22M49%2C27.1L53%2C27.1L53%2C30.1L49%2C30.1Z%22%20fill%3D%22%23d6b088%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root { --ground: #f4f3f1; --card: #ffffff; --rule: #dcdbd8; --muted: #5f5f67; --ink: #1c1c20; --accent: #b0285f; --weft: #cbcac5;
+          --bad: #b3261e; --focus: #2f5f9a; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --ground: #101014; --card: #18181e; --rule: #2e2e36; --muted: #a2a2aa; --ink: #ebebee;
+          --accent: #ff5caa; --weft: #34343c; --bad: #ff8a80; --focus: #8fb4e0; color-scheme: dark; } }
+  /* the FM-1's screen: black, whatever the theme */
+  .screen { --ground: #000000; --card: #141418; --rule: #34343c; --muted: #a2a2aa; --ink: #ebebee; --accent: #ff5caa; --weft: #3a3a40; --focus: #8fb4e0;
+            background: #000; color: var(--ink); color-scheme: dark; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 "Barlow", "Helvetica Neue", Arial, sans-serif; }
+  .in { max-width: 68rem; margin: 0 auto; padding-inline: 24px; }
+  h1, h2, h3, .tag, .brand, .store b { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; font-weight: 700; line-height: 1.1; text-wrap: balance; }
+  h1 { font-size: 2.5rem; margin: 0 0 1rem; }
+  h2 { font-size: clamp(2.2rem, 5vw, 3rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.65rem; margin: 0 0 .6rem; display: flex; align-items: center; gap: .7rem; }
+  p { margin: 0 0 1rem; text-wrap: pretty; }
+  a { color: var(--accent); text-underline-offset: .15em; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .nb { white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .small { font-size: .95rem; color: var(--muted); }
+
+  .top { position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--rule); }
+  .top .in { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 2rem; padding-block: .95rem; }
+  .brand { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.45rem; line-height: 1; color: var(--ink); text-decoration: none; }
+  .brand svg { height: 1.75rem; width: auto; }
+  .top nav { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; margin-left: auto; font-weight: 600; font-size: 1rem; }
+  .top nav a { color: var(--muted); text-decoration: none; padding-block: .2rem; }
+  .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+
+  /* the title in the drawing's free corner; on a narrower page over it */
+  .hero { display: grid; padding-block: 2.2rem 1.8rem; }
+  .hero > * { grid-area: 1 / 1; }
+  .pitch { align-self: start; max-width: 36rem; }
+  .wide { margin-top: 2.5rem; }                                                  /* (the title's three lines and the date end over its wires) */
+  .star { text-decoration: none; padding-inline: .08em; }
+  /* the title's last word and the device with the app in the drawing, which the script changes together: all in one place, one shown */
+  .words { display: inline-block; position: relative; min-width: 3.4em; }           /* (the longest one's width, for the title to stay as it is) */
+  .words b { display: inline-block; position: absolute; left: 0; top: 0; font: inherit; color: var(--c); translate: 0 .25em; }
+  .words .now { position: static; }                                               /* (in the line, for it to be copied without a break) */
+  .words b, .bridge { opacity: 0; visibility: hidden; transition: opacity .4s, translate .4s, visibility .4s; }
+  .words .now, .bridge.now { opacity: 1; visibility: visible; translate: 0; }
+  /* (it lies over the text: the mouse goes through it, to the text's links and to select it) */
+  .mockup { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-select: none; }
+  .tall { display: none; }
+  .mockup text, .device text { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; }
+  .pad { opacity: .16; }
+  .pad.on { opacity: 1; }
+  .press.on { fill: #ebebee; }
+  .hero .lede { font-size: 1.125rem; line-height: 1.5; color: var(--muted); max-width: 32rem; }
+  /* as it plays, the threads are dim, and those in use lit over them; a key's shows only then */
+  .threads path { opacity: var(--threads, 1); }
+  .threads path[data-key] { opacity: 0; }
+  .threads path.lit { opacity: 1; }
+  .updated { display: inline-block; border: 1px solid var(--rule); border-radius: 2rem; padding: .3rem 1rem; font-size: .95rem; color: var(--muted); text-decoration: none; }
+  .updated:hover { color: var(--ink); border-color: var(--muted); }
+  /* four bars on the eight tracks, played by the script at the end */
+  .cloth { position: relative; height: 100px; overflow: hidden; }
+  .cloth svg { display: block; width: 100%; height: 100%; }
+  .playing .cloth::after { content: ""; position: absolute; inset: 0; mix-blend-mode: overlay;
+                           background: linear-gradient(90deg, #fff 20px, transparent 20px) var(--at) 0 / 1280px 100% repeat-x; }
+
+  .cols { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 5rem; }
+  .side { align-self: start; position: sticky; top: .5rem; padding-top: 5.5rem; }
+  .side > :last-child { margin-bottom: 0; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; }
+  .steps > li > div:last-child { align-self: start; padding-bottom: 3.6rem; }
+  .steps > li:first-child > div:last-child { padding-top: 5.5rem; }
+  .steps > li:last-child > div:last-child { padding-bottom: 5.5rem; }
+  /* the warp runs down all the steps, from the cloth above them to the section below; each brings its own thread over the weft */
+  .warp { display: flex; gap: 6px; }
+  .warp i { width: 6px; background: repeating-linear-gradient(var(--weft) 0 8px, var(--ground) 8px 16px); }
+  .warp i:nth-child(even) { background-position-y: 8px; }
+  .warp i.on, .done .warp i { background-image: repeating-linear-gradient(var(--c) 0 8px, var(--ground) 8px 16px); }
+  .tag { flex: none; width: 2.5rem; height: 1.75rem; border-radius: 1rem; display: grid; place-items: center; font-size: 1.15rem; color: #101014; background: var(--track); }
+  .button, button { font: 600 1.0625rem/1.2 "Barlow", "Helvetica Neue", Arial, sans-serif; display: inline-block; border: 0; border-radius: 10px;
+                    padding: .85rem 1.3rem; background: var(--track, #ff5caa); color: #101014; text-decoration: none; cursor: pointer; }
+  .button:hover, button:hover { filter: brightness(1.08); }
+  button:disabled { background: var(--rule); color: var(--muted); cursor: default; filter: none; }
+  .plain { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--rule); }
+  .plain:hover { box-shadow: inset 0 0 0 2px var(--muted); }
+  .pair { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.3rem 0 1rem; }
+  progress { display: block; width: 100%; height: 10px; margin: 1.1rem 0 .6rem; appearance: none; border: 0; border-radius: 5px; background: var(--rule); overflow: hidden; }
+  progress::-webkit-progress-bar { background: var(--rule); }
+  progress::-webkit-progress-value { background: var(--track); border-radius: 5px; }
+  progress::-moz-progress-bar { background: var(--track); border-radius: 5px; }
+  progress:indeterminate { background: linear-gradient(90deg, var(--rule), var(--track), var(--rule)) 0 / 200% 100%; animation: wait 1.6s linear infinite; }
+  progress:indeterminate::-webkit-progress-bar { background: none; }
+  @keyframes wait { to { background-position: -200% 0; } }
+  .status:empty, .alert:empty { display: none; }
+  .status, .alert { margin: .9rem 0 0; }
+  .status { font-variant-numeric: tabular-nums; }
+  .alert { color: var(--bad); }
+  #ports { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: .9rem 0 0; padding: 0; }
+  .later { margin-top: 1.6rem; font-size: .95rem; color: var(--muted); }
+
+  .app { padding-block: 5.5rem; }
+  .app .in { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 3rem 5rem; align-items: center; }
+  /* one phone behind the other, on their sides: the iPhone's island and the Android's camera at the left */
+  .phones { display: grid; }
+  .phone { grid-area: 1 / 1; align-self: start; position: relative; width: 86%; border: 2px solid #4a4a52; border-radius: 34px; background: #000; padding: 12px 18px 12px 46px; box-shadow: 0 0 0 6px #141418, 0 0 0 8px #34343c; }
+  .phone img { display: block; width: 100%; height: auto; }
+  .phone::before { content: ""; position: absolute; left: 16px; top: 50%; translate: 0 -50%; background: #26262c; border-radius: 10px; }
+  .iphone { margin: 8px 0 0 8px; border-radius: 40px; }
+  .iphone::before { width: 16px; height: 62px; }
+  .android { border-radius: 26px; justify-self: end; margin: 34% 8px 8px 0; }
+  .android::before { width: 14px; height: 14px; }
+  .stores { display: grid; gap: 12px; margin-top: 1.6rem; }
+  .store { display: flex; align-items: center; gap: .95rem; border-radius: 12px; padding: .75rem 1.2rem .85rem; font-size: .95rem; line-height: 1.35; text-decoration: none; }
+  .store svg { flex: none; width: 2rem; height: 2rem; fill: none; }
+  .store b { display: block; font-size: 1.5rem; }
+  a.store { background: #28ccc0; color: #101014; }
+  a.store:hover { filter: brightness(1.08); }
+
+  /* three kinds of devices, one under the other, each with its name where the other sections have theirs */
+  .devices { padding-block: 5.5rem 4.5rem; }
+  .kind { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.6rem 5rem; padding-block: 2.6rem; border-top: 1px solid var(--rule); }
+  .devices h2 { margin-bottom: 2.2rem; }
+  .kind h3 { margin: 0 0 .5rem; }
+  .kind h3 + p { margin: 0; color: var(--muted); max-width: 17rem; }
+  .list { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 2.2rem; }
+  .device { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+  .device h4 { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; font-size: 1.2rem; line-height: 1.3; margin: 0; }
+  .device h4 a { color: inherit; text-decoration-color: var(--muted); text-decoration-thickness: 1px; }
+  .device h4 a:hover { text-decoration-color: currentColor; }
+  .device p { margin: .2rem 0 .9rem; color: var(--muted); font-size: 1rem; line-height: 1.45; }
+  .device svg { grid-row: 3; display: block; width: 100%; max-width: var(--w); height: auto; }
+  .device h4 + svg { margin-top: .9rem; }
+  .ports { display: flex; gap: 4px; }
+  .ports > * { padding: 0 .32rem; border: 1px solid var(--muted); border-radius: 4px; font-size: .7rem; font-weight: 400; line-height: 1.1rem; letter-spacing: .07em; text-decoration: none; }
+  .list > :nth-child(n+3) { margin-top: 2.4rem; }
+  .free h4 { color: var(--muted); }
+  .free div { grid-row: 3; box-sizing: border-box; max-width: var(--w); display: grid; place-items: center; border: 2px dashed var(--muted); border-radius: 14px; color: var(--muted); font: 700 2.4rem/1 "Barlow Semi Condensed", "Barlow", sans-serif; }
+  /* its text starts where the devices do */
+  .wanted { display: grid; grid-template-columns: calc(15rem - 2px) minmax(0, 1fr); align-items: center; gap: .6rem 5rem; padding: 1.6rem 2rem; border: 2px dashed var(--muted); border-radius: 20px; }
+  .wanted h3, .wanted p { margin: 0; }
+
+  footer p { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--rule); padding-block: 1.6rem 3.5rem; margin: 0; }
+
+  dialog { width: min(30rem, calc(100vw - 32px)); border: 1px solid var(--rule); border-radius: 16px; padding: 1.6rem; background: var(--card); color: var(--ink); --track: #f4c83c; }
+  dialog:focus-visible { outline: none; }
+  dialog::backdrop { background: rgb(0 0 0 / .6); }
+  dialog h2 { font-size: 1.5rem; }
+  .row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 1.4rem; }
+  fieldset { border: 0; margin: 1.3rem 0; padding: 0; display: grid; gap: 10px; }
+  fieldset label { display: flex; gap: .8rem; align-items: start; padding: .8rem 1rem; border: 1px solid var(--rule); border-radius: 12px; cursor: pointer; }
+  fieldset label:has(:checked) { border-color: var(--track); }
+  fieldset input { flex: none; width: 1.1rem; height: 1.1rem; margin: .25rem 0 0; accent-color: var(--track); }
+  fieldset b { display: block; }
+  fieldset:disabled label { cursor: default; }
+  /* joining the beta: on a computer the invite's code to scan, on the iPhone itself buttons. (The padding is the form's, for a
+     press on the dialog itself to be one outside it) */
+  #testflight { padding: 0; --track: #28ccc0; }
+  #testflight form { padding: 1.6rem; }
+  .join { list-style: none; display: grid; gap: 1.2rem; margin: 1.4rem 0 0; padding: 0; }
+  .join li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .9rem; }
+  .join p { margin: 0; text-wrap: balance; }
+  .join a { overflow-wrap: anywhere; }
+  .join svg { display: block; width: 10rem; height: auto; margin-top: .8rem; border: 1px solid var(--rule); border-radius: 10px; }
+  .join .button, .join .there { display: none; }
+  .join .button { margin-top: .7rem; }
+  @media (hover: none) and (pointer: coarse) { .join .button { display: inline-block; } .join .there { display: block; } .join .here { display: none; }
+    html:has(dialog[open]) { overflow: hidden; } }
+
+  /* the FM-1's screen at any size: the banner under the drawing */
+  .sharp { display: grid; grid-template-columns: 21rem minmax(0, 1fr); align-items: center; gap: 2rem 4rem; padding-block: 2.6rem 4rem; }
+  .sharp p { color: var(--muted); }
+  /* the FM-1's screen, as sharp as this one (screens.js). The font: ASCII from the app's own file (clients/shared, SIL OFL 1.1: fonts/OFL.txt) */
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; font-display: swap; src: url(../BarlowSemiCondensed-500.woff2) format("woff2"); }
+  .demo { min-width: 0; }
+  .glass { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--rule); border-radius: 16px; background: #000; cursor: grab;
+           touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .glass.moving { cursor: grabbing; }
+  .glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .split { position: absolute; top: 0; bottom: 0; left: 50%; width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; }
+  .split::before { content: ""; position: absolute; inset: 0 21px; background: #ebebee; }
+  .split::after { content: "◂ ▸"; position: absolute; left: 0; bottom: 3.6rem; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center;
+                  background: #ebebee; color: #101014; font: 600 1rem/1 "Barlow", Arial, sans-serif; letter-spacing: -.05em; }
+  .split:focus-visible { outline: none; }
+  .split:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .side-a, .side-b { position: absolute; bottom: .8rem; padding: .25rem .75rem; border-radius: 1rem; background: rgb(0 0 0 / .78); font-size: .95rem; line-height: 1.4; pointer-events: none; }
+  .side-a { left: .8rem; }
+  .side-b { right: .8rem; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; margin-top: .9rem; }
+  .under label { display: flex; flex: 1 1 8rem; min-width: 0; align-items: center; gap: .8rem; }
+  .zoom { flex: 1; min-width: 3rem; height: 1.5rem; margin: 0; accent-color: #ff5caa; cursor: pointer; }
+  .under output { min-width: 3em; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .under button, .tabs button { padding: .5rem 1rem; font-size: 1rem; }
+  .pause { min-width: 5.2rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: .9rem; }
+  .tabs [aria-pressed=false] { background: none; color: var(--muted); box-shadow: inset 0 0 0 1px var(--rule); }
+  .tabs [aria-pressed=false]:hover { color: var(--ink); }
+  @media (max-width: 44rem) { .glass { aspect-ratio: 1; } .side-a, .side-b { font-size: .85rem; } }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } progress:indeterminate { animation: none; } }
+  @media (max-width: 66rem) {
+    .hero { gap: 2.4rem; }
+    .hero > * { grid-area: auto; }
+    .pitch { max-width: 40rem; }
+    .wide { display: none; }
+    .tall { display: block; max-width: 46rem; }
+  }
+  @media (max-width: 60rem) {
+    .cols, .app .in { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    .sharp { grid-template-columns: minmax(0, 1fr); padding-block: 1.6rem 3rem; }
+    .sharp > div:first-child { max-width: 40rem; }
+    .side { position: static; }
+    .steps > li:first-child > div:last-child { padding-top: 0; }
+    .stores { grid-template-columns: 1fr 1fr; }
+    .store:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .kind { grid-template-columns: minmax(0, 1fr); }
+    .kind h3 + p { max-width: none; }
+    .wanted { grid-template-columns: 15rem minmax(0, 1fr); gap: .6rem 2.5rem; }
+  }
+  @media (max-width: 58rem) { .top .in { column-gap: 1rem; } .top nav { column-gap: .9rem; } }   /* (the links beside the name as long as they fit, then under it) */
+  @media (max-width: 52.7rem) { .top nav { margin-left: 0; } }
+  @media (max-width: 44rem) {
+    .top { position: static; }
+    .top nav { gap: .1rem 1.15rem; }
+    html { scroll-padding-top: 1rem; }
+    .hero { padding-block: 2.2rem; }
+    h1 { font-size: 2.2rem; }
+    .phone { padding: 7px 12px 7px 28px; border-radius: 22px; }
+    .iphone { border-radius: 26px; }
+    .android { border-radius: 18px; }
+    .phone::before { left: 9px; }
+    .iphone::before { width: 10px; height: 36px; }
+    .android::before { width: 9px; height: 9px; }
+    .side, .app, .devices { padding-top: 3.5rem; }
+    .app { padding-bottom: 3.5rem; }
+    .steps > li { gap: 1.2rem; }
+    .kind { padding-block: 2rem; }
+    .list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .list > .device + .device { margin-top: 1.8rem; }
+    .free { display: none; }
+    .wanted { grid-template-columns: minmax(0, 1fr); padding: 1.3rem 1.4rem; }
+    .warp i:not(.on) { display: none; }
+    .warp i:nth-child(even) { background-position-y: 0; }
+    .steps > li > div:last-child { padding-bottom: 2.8rem; }
+    .steps > li:last-child > div:last-child { padding-bottom: 3.5rem; }
+    h3 { font-size: 1.45rem; }
+  }
+  @media (max-width: 26rem) { .pair .button, .pair button { width: 100%; text-align: center; } }
+  @media (max-width: 30rem) { .stores { grid-template-columns: minmax(0, 1fr); } }
+  .policy { padding-block: 4rem 5rem; }
+  .policy h1 { font-size: clamp(2.5rem, 6vw, 3.6rem); }
+  .policy h2 { font-size: 1.65rem; margin: 2.8rem 0 .6rem; }
+  .policy :is(p, ul) { max-width: 42rem; }
+  .policy .lede { font-size: 1.2rem; line-height: 1.5; }
+  .policy ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .policy li { margin-bottom: .5rem; }
+  @media (max-width: 44rem) { .policy { padding-block: 2.6rem 3.5rem; } }
+</style>
+</head>
+<body>
+<header class="top screen">
+  <div class="in">
+    <a class="brand" href="../"><svg viewBox="0 0 53 30.1" aria-hidden="true"><path d="M0,7.1L0,2.65L0.05,2.13L0.2,1.64L0.45,1.18L0.78,0.78L1.18,0.45L1.64,0.2L2.13,0.05L2.65,0L2.65,0L4.22,0.01L5.8,0.05L7.37,0.11L8.94,0.19L10.52,0.29L12.09,0.41L13.66,0.55L15.24,0.69L16.81,0.84L18.38,1L19.96,1.16L21.53,1.31L23.1,1.45L24.68,1.59L26.25,1.71L27.82,1.81L29.4,1.89L30.97,1.95L32.55,1.99L34.12,2L35.69,1.99L37.27,1.95L38.84,1.89L40.41,1.81L41.99,1.71L43.56,1.59L45.13,1.45L46.71,1.31L48.28,1.16L49.85,1L51.43,0.84L53,0.69L53,2.19L51.43,2.34L49.85,2.5L48.28,2.66L46.71,2.81L45.13,2.95L43.56,3.09L41.99,3.21L40.41,3.31L38.84,3.39L37.27,3.45L35.69,3.49L34.12,3.5L32.55,3.49L30.97,3.45L29.4,3.39L27.82,3.31L26.25,3.21L24.68,3.09L23.1,2.95L21.53,2.81L19.96,2.66L18.38,2.5L16.81,2.34L15.24,2.19L13.66,2.05L12.09,1.91L10.52,1.79L8.94,1.69L7.37,1.61L5.8,1.55L4.22,1.51L2.65,1.5L2.65,1.5L2.43,1.52L2.21,1.59L2.01,1.69L1.84,1.84L1.69,2.01L1.59,2.21L1.52,2.43L1.5,2.65L1.5,7.1Z" fill="#b288ff"/><path d="M2.5,26.1L2.5,27.45L2.55,27.97L2.7,28.46L2.95,28.92L3.28,29.32L3.68,29.65L4.14,29.9L4.63,30.05L5.15,30.1L7.1,30.1L7.1,28.6L5.15,28.6L4.93,28.58L4.71,28.51L4.51,28.41L4.34,28.26L4.19,28.09L4.09,27.89L4.02,27.67L4,27.45L4,26.1Z" fill="#b288ff"/><path d="M9.5,10.1L9.5,8.75L9.55,8.23L9.7,7.74L9.95,7.28L10.28,6.88L10.68,6.55L11.14,6.3L11.63,6.15L12.15,6.1L14.1,6.1L14.1,7.6L12.15,7.6L11.93,7.62L11.71,7.69L11.51,7.79L11.34,7.94L11.19,8.11L11.09,8.31L11.02,8.53L11,8.75L11,10.1Z" fill="#ff5caa"/><path d="M16.5,26.1L16.5,27.45L16.55,27.97L16.7,28.46L16.95,28.92L17.28,29.32L17.68,29.65L18.14,29.9L18.63,30.05L19.15,30.1L21.1,30.1L21.1,28.6L19.15,28.6L18.93,28.58L18.71,28.51L18.51,28.41L18.34,28.26L18.19,28.09L18.09,27.89L18.02,27.67L18,27.45L18,26.1Z" fill="#28ccc0"/><path d="M23.5,10.1L23.5,8.75L23.55,8.23L23.7,7.74L23.95,7.28L24.28,6.88L24.68,6.55L25.14,6.3L25.63,6.15L26.15,6.1L28.1,6.1L28.1,7.6L26.15,7.6L25.93,7.62L25.71,7.69L25.51,7.79L25.34,7.94L25.19,8.11L25.09,8.31L25.02,8.53L25,8.75L25,10.1Z" fill="#f4c83c"/><path d="M30.5,26.1L30.5,27.45L30.55,27.97L30.7,28.46L30.95,28.92L31.28,29.32L31.68,29.65L32.14,29.9L32.63,30.05L33.15,30.1L35.1,30.1L35.1,28.6L33.15,28.6L32.93,28.58L32.71,28.51L32.51,28.41L32.34,28.26L32.19,28.09L32.09,27.89L32.02,27.67L32,27.45L32,26.1Z" fill="#6898ff"/><path d="M37.5,10.1L37.5,8.75L37.55,8.23L37.7,7.74L37.95,7.28L38.28,6.88L38.68,6.55L39.14,6.3L39.63,6.15L40.15,6.1L42.1,6.1L42.1,7.6L40.15,7.6L39.93,7.62L39.71,7.69L39.51,7.79L39.34,7.94L39.19,8.11L39.09,8.31L39.02,8.53L39,8.75L39,10.1Z" fill="#ff8840"/><path d="M44.5,26.1L44.5,27.45L44.55,27.97L44.7,28.46L44.95,28.92L45.28,29.32L45.68,29.65L46.14,29.9L46.63,30.05L47.15,30.1L49.1,30.1L49.1,28.6L47.15,28.6L46.93,28.58L46.71,28.51L46.51,28.41L46.34,28.26L46.19,28.09L46.09,27.89L46.02,27.67L46,27.45L46,26.1Z" fill="#28af50"/><path d="M0,6.1L4,6.1L4,9.1L0,9.1Z" fill="#b288ff"/><path d="M0,12.1L4,12.1L4,15.1L0,15.1Z" fill="#b288ff"/><path d="M0,18.1L4,18.1L4,21.1L0,21.1Z" fill="#b288ff"/><path d="M0,24.1L4,24.1L4,27.1L0,27.1Z" fill="#b288ff"/><path d="M7,9.1L11,9.1L11,12.1L7,12.1Z" fill="#ff5caa"/><path d="M7,15.1L11,15.1L11,18.1L7,18.1Z" fill="#ff5caa"/><path d="M7,21.1L11,21.1L11,24.1L7,24.1Z" fill="#ff5caa"/><path d="M7,27.1L11,27.1L11,30.1L7,30.1Z" fill="#ff5caa"/><path d="M14,6.1L18,6.1L18,9.1L14,9.1Z" fill="#28ccc0"/><path d="M14,12.1L18,12.1L18,15.1L14,15.1Z" fill="#28ccc0"/><path d="M14,18.1L18,18.1L18,21.1L14,21.1Z" fill="#28ccc0"/><path d="M14,24.1L18,24.1L18,27.1L14,27.1Z" fill="#28ccc0"/><path d="M21,9.1L25,9.1L25,12.1L21,12.1Z" fill="#f4c83c"/><path d="M21,15.1L25,15.1L25,18.1L21,18.1Z" fill="#f4c83c"/><path d="M21,21.1L25,21.1L25,24.1L21,24.1Z" fill="#f4c83c"/><path d="M21,27.1L25,27.1L25,30.1L21,30.1Z" fill="#f4c83c"/><path d="M28,6.1L32,6.1L32,9.1L28,9.1Z" fill="#6898ff"/><path d="M28,12.1L32,12.1L32,15.1L28,15.1Z" fill="#6898ff"/><path d="M28,18.1L32,18.1L32,21.1L28,21.1Z" fill="#6898ff"/><path d="M28,24.1L32,24.1L32,27.1L28,27.1Z" fill="#6898ff"/><path d="M35,9.1L39,9.1L39,12.1L35,12.1Z" fill="#ff8840"/><path d="M35,15.1L39,15.1L39,18.1L35,18.1Z" fill="#ff8840"/><path d="M35,21.1L39,21.1L39,24.1L35,24.1Z" fill="#ff8840"/><path d="M35,27.1L39,27.1L39,30.1L35,30.1Z" fill="#ff8840"/><path d="M42,6.1L46,6.1L46,9.1L42,9.1Z" fill="#28af50"/><path d="M42,12.1L46,12.1L46,15.1L42,15.1Z" fill="#28af50"/><path d="M42,18.1L46,18.1L46,21.1L42,21.1Z" fill="#28af50"/><path d="M42,24.1L46,24.1L46,27.1L42,27.1Z" fill="#28af50"/><path d="M49,9.1L53,9.1L53,12.1L49,12.1Z" fill="#d6b088"/><path d="M49,15.1L53,15.1L53,18.1L49,18.1Z" fill="#d6b088"/><path d="M49,21.1L53,21.1L53,24.1L49,24.1Z" fill="#d6b088"/><path d="M49,27.1L53,27.1L53,30.1L49,30.1Z" fill="#d6b088"/></svg><span><span class="nb">SPOOL-8</span></span></a>
+    <nav aria-label="SPOOL-8"><a href="../features/">Features</a><a href="../#install">Install</a><a href="../#app">App</a><a href="../samples/">Samples</a><a href="../backup/">Backup</a><a href="../manual/">Manual</a><a href="../changes/">What's new</a><a href="https://github.com/gabrii/SPOOL-8">Source</a></nav>
+  </div>
+</header>
+<main class="in policy">
+  <h1>Privacy policy</h1>
+  <p class="lede"><span class="nb">SPOOL-8</span> collects nothing about you. There is no account, no advertising and no analytics, in the app or on this site, and nothing about you is sold or shared.</p>
+  <p class="small">This is the privacy policy of the <span class="nb">SPOOL-8</span> app, on Android, iPhone, iPad and in a browser, and of the site gabrii.com/spool. In force since January 1, 2027.</p>
+
+  <h2>What the app sends</h2>
+  <p>The app talks to your <span class="nb">FM-1</span>, over Bluetooth or a USB cable, and to your APC Key 25 MK2, over USB. What it sends them is music: notes, knobs, steps and lights. It goes straight from your device to theirs, with no server in between. The app sends nothing to its developer or to anybody else. On Android it doesn't even ask for access to the internet.</p>
+
+  <h2>What the app keeps</h2>
+  <p>On your device only: your settings in the app, and the name and Bluetooth address of the last <span class="nb">FM-1</span> it was linked to, so that it finds it again. Your projects, presets and samples stay on the <span class="nb">FM-1</span>.</p>
+  <p>If you let Android or iOS back up your apps, these settings can be part of that backup, in your own Google or Apple account.</p>
+  <p>To delete them, uninstall the app or clear its data. In a browser, clear the data of the site gabrii.com.</p>
+
+  <h2>What the app asks you to allow</h2>
+  <ul>
+    <li><b>Bluetooth, or nearby devices:</b> to find your <span class="nb">FM-1</span> and link to it.</li>
+    <li><b>Location, on older Android versions only:</b> they ask for it before any app may look for Bluetooth devices. The app never reads where you are.</li>
+    <li><b>Notifications, on Android:</b> to show that the app keeps the <span class="nb">FM-1</span> and the APC linked while it is in the background, and to stop it from there.</li>
+    <li><b>MIDI, in a browser:</b> to reach the <span class="nb">FM-1</span> and the APC on their USB cables.</li>
+  </ul>
+
+  <h2>The stores</h2>
+  <p>Google Play and Apple's TestFlight and App Store have privacy policies of their own. Depending on your device's settings, they give the developer crash reports and numbers such as how many people installed the app, without saying who they are. If you send feedback in TestFlight, the developer gets what you put in it.</p>
+
+  <h2>This site</h2>
+  <ul>
+    <li>It sets no cookies and counts no visits. It remembers in your browser which USB port your <span class="nb">FM-1</span> is on and whether an install was under way, and the browser version of the app keeps its settings and its own files there.</li>
+    <li>Installing, backing up and restoring happen in your browser. A backup is saved as a file on your computer, and your projects and samples are never uploaded.</li>
+    <li>It is hosted by GitHub, which keeps visitors' IP addresses for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>).</li>
+    <li>The manual has a video from YouTube in it. Opening that page connects your browser to YouTube (<a href="https://policies.google.com/privacy">Google's privacy policy</a>).</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>The app is for everyone who plays an <span class="nb">FM-1</span>. It collects nothing from anybody, children included.</p>
+
+  <h2>Changes and questions</h2>
+  <p>If this changes, the new text and its date will be here first, and <a href="https://github.com/gabrii/SPOOL-8/commits/loom-control/tools/installer_page/privacy.html">every earlier version</a> can be read on GitHub, where all of the app's source is too.</p>
+  <p>Write to <a href="mailto:me@gabrii.com">me@gabrii.com</a> with any question about this, or open <a href="https://github.com/gabrii/SPOOL-8/issues">an issue on GitHub</a>, which everybody can read.</p>
+</main>
+<footer class="in">
+  <p>Install at your own risk. GPL-3.0-only, no warranty: <a href="https://github.com/gabrii/SPOOL-8">source on GitHub</a>. <a href="./" aria-current="page">Privacy policy</a>. <span class="nb">SPOOL-8</span> was called <span class="nb">LOOM-8</span> Control until version 0.47-3. Built on top of <span class="nb">LOOM-8</span> by Charles Vestal, fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments). Not affiliated with <span class="nb">M-VAVE</span>, Akai or <span class="nb">LOOM-8</span>; <span class="nb">FM-1</span> and APC Key 25 are trademarks of their owners.</p>
+</footer>
+<!-- Report an issue: the tab at the side of every page and its dialog, which opens GitHub's page for a new issue with the synth, the
+     device and the firmware's version filled in. tools/make_installer_pages.py puts it at the end of each page, LOOM-8's own too, so its
+     styles are all here. The tab stays within the pages' margins (24px), for it to cover nothing. -->
+<style>
+  .report-tab { position: fixed; right: env(safe-area-inset-right, 0px); top: 50%; translate: 0 -50%; z-index: 3; box-sizing: border-box; width: 21px; margin: 0; padding: .85rem 0;
+                writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; white-space: nowrap; font: 600 .8125rem/1 "Barlow", "Helvetica Neue", Arial, sans-serif;
+                background: var(--card); color: var(--ink); border: 1px solid var(--muted); border-right: 0; border-radius: 9px 0 0 9px; cursor: pointer; }
+  .report-tab::before { content: ""; position: absolute; inset: 0 0 0 -4px; }                                                /* (24px to press) */
+  .report-tab:hover { color: var(--accent); border-color: currentColor; }
+  .report-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+  html:is(.busy, :has(dialog[open])) .report-tab { visibility: hidden; }
+  @media (min-width: 76rem) { .report-tab { width: 32px; font-size: .95rem; } }
+  @media print { .report-tab { display: none; } }
+
+  #report, #report * { box-sizing: border-box; }
+  #report { width: min(30rem, calc(100vw - 32px)); padding: 0; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); color: var(--ink);
+            font: 400 1.0625rem/1.6 "Barlow", "Helvetica Neue", Arial, sans-serif; }
+  #report::backdrop { background: rgb(0 0 0 / .6); }
+  #report form { padding: 1.6rem; }
+  #report h2 { font: 700 1.5rem/1.1 "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 1rem; padding: 0; border: 0; }
+  #report p { margin: 0; max-width: none; text-wrap: pretty; }
+  #report .field { position: relative; margin-top: 1.1rem; }
+  #report .name { display: flex; align-items: center; gap: .5rem; min-height: 1.75rem; margin-bottom: .3rem; }
+  #report label { font-weight: 600; }
+  #report select { appearance: none; display: block; width: 100%; margin: 0; padding: .7rem 2.6rem .7rem .9rem; font: 400 1.0625rem/1.4 "Barlow", "Helvetica Neue", Arial, sans-serif;
+                   color: var(--ink); border: 1px solid var(--muted); border-radius: 10px; text-overflow: ellipsis; cursor: pointer;
+                   background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%238a8a92' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .9rem center / .75rem; }
+  #report select:user-invalid { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+  #report :is(button, select):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  #report .row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 1.6rem; }
+  #report .row button { font: 600 1.0625rem/1.2 "Barlow", "Helvetica Neue", Arial, sans-serif; margin: 0; padding: .85rem 1.3rem; border: 0; border-radius: 10px; background: #ff5caa; color: #101014; cursor: pointer; }
+  #report .row .plain { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--rule); }
+  #report .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* how to find the version: over the fields above it, which are chosen by then, and not over its own */
+  #report .tip { position: relative; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: 0; padding: 0; border: 1px solid var(--muted); border-radius: 50%; background: none; color: var(--ink);
+                 font: 600 1rem/1 "Barlow", "Helvetica Neue", Arial, sans-serif; cursor: help; }
+  #report .tip::before { content: ""; position: absolute; inset: -8px; }
+  #report .told { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(100% + 6px); display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: 1rem; padding: .8rem 1rem .8rem .8rem;
+                  border: 1px solid #4a4a52; border-radius: 12px; background: #000; color: #ebebee; font-size: 1rem; line-height: 1.45; }
+  #report .told::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; }                     /* (for the mouse to go over to it) */
+  #report .told svg { display: block; width: 100%; height: auto; border: 1px solid #34343c; border-radius: 6px; }
+  #report [hidden] { display: none; }
+  @media (max-width: 30rem) { #report .told { grid-template-columns: 6rem minmax(0, 1fr); gap: .8rem; } }
+  @media (hover: none) and (pointer: coarse) { html:has(#report[open]) { overflow: hidden; } }
+</style>
+<button class="report-tab" type="button" aria-haspopup="dialog">Report an issue</button>
+<dialog id="report" aria-labelledby="report-h">
+  <form method="dialog">
+    <h2 id="report-h">Report an issue</h2>
+    <p>Next opens a new issue on GitHub with these filled in. You write the rest there, so you need a GitHub account.</p>
+    <div class="field">
+      <div class="name"><label for="report-synth">Synth</label></div>
+      <select id="report-synth" required>
+        <option value="">Choose…</option>
+        <option value="ours">FM-1 with SPOOL-8</option>
+        <option value="ours">FM-1 with SPOOL-8 SD</option>
+        <option value="other">FM-1 with another firmware</option>
+      </select>
+    </div>
+    <div class="field">
+      <div class="name"><label for="report-place">Where it happened</label></div>
+      <select id="report-place" required>
+        <option value="">Choose…</option>
+        <option>Android phone</option>
+        <option>Android tablet</option>
+        <option>iPhone</option>
+        <option>iPad</option>
+        <option value="Browser app">The app in a computer's browser</option>
+        <option value="FM-1">Only on the FM-1</option>
+        <option value="Website">This website or its installer</option>
+      </select>
+    </div>
+    <div class="field" id="report-ours">
+      <div class="name"><label for="report-version">Firmware version</label><button class="tip" type="button" aria-label="How to find the version" aria-describedby="report-told">?</button></div>
+      <select id="report-version" required>
+        <option value="">Choose…</option>
+        <option>0.47-4</option><option>0.47-3</option><option>0.47-2</option><option>0.47</option><option>0.45</option><option>0.38-rc1</option><option>0.35-rc1</option>
+        <option>I don't know</option>
+      </select>
+      <div class="told" id="report-told" role="tooltip" hidden><svg viewBox="28 24 184 188" aria-hidden="true" font-family="Barlow Semi Condensed, Barlow, sans-serif" font-weight="700"><text x="120" y="61" font-size="32" fill="#ebebee" text-anchor="middle">SPOOL-8</text><g transform="translate(40.5 80) scale(3)"><path d="M0,7.1L0,2.65L0.05,2.13L0.2,1.64L0.45,1.18L0.78,0.78L1.18,0.45L1.64,0.2L2.13,0.05L2.65,0L2.65,0L4.22,0.01L5.8,0.05L7.37,0.11L8.94,0.19L10.52,0.29L12.09,0.41L13.66,0.55L15.24,0.69L16.81,0.84L18.38,1L19.96,1.16L21.53,1.31L23.1,1.45L24.68,1.59L26.25,1.71L27.82,1.81L29.4,1.89L30.97,1.95L32.55,1.99L34.12,2L35.69,1.99L37.27,1.95L38.84,1.89L40.41,1.81L41.99,1.71L43.56,1.59L45.13,1.45L46.71,1.31L48.28,1.16L49.85,1L51.43,0.84L53,0.69L53,2.19L51.43,2.34L49.85,2.5L48.28,2.66L46.71,2.81L45.13,2.95L43.56,3.09L41.99,3.21L40.41,3.31L38.84,3.39L37.27,3.45L35.69,3.49L34.12,3.5L32.55,3.49L30.97,3.45L29.4,3.39L27.82,3.31L26.25,3.21L24.68,3.09L23.1,2.95L21.53,2.81L19.96,2.66L18.38,2.5L16.81,2.34L15.24,2.19L13.66,2.05L12.09,1.91L10.52,1.79L8.94,1.69L7.37,1.61L5.8,1.55L4.22,1.51L2.65,1.5L2.65,1.5L2.43,1.52L2.21,1.59L2.01,1.69L1.84,1.84L1.69,2.01L1.59,2.21L1.52,2.43L1.5,2.65L1.5,7.1Z" fill="#b288ff"/><path d="M2.5,26.1L2.5,27.45L2.55,27.97L2.7,28.46L2.95,28.92L3.28,29.32L3.68,29.65L4.14,29.9L4.63,30.05L5.15,30.1L7.1,30.1L7.1,28.6L5.15,28.6L4.93,28.58L4.71,28.51L4.51,28.41L4.34,28.26L4.19,28.09L4.09,27.89L4.02,27.67L4,27.45L4,26.1Z" fill="#b288ff"/><path d="M9.5,10.1L9.5,8.75L9.55,8.23L9.7,7.74L9.95,7.28L10.28,6.88L10.68,6.55L11.14,6.3L11.63,6.15L12.15,6.1L14.1,6.1L14.1,7.6L12.15,7.6L11.93,7.62L11.71,7.69L11.51,7.79L11.34,7.94L11.19,8.11L11.09,8.31L11.02,8.53L11,8.75L11,10.1Z" fill="#ff5caa"/><path d="M16.5,26.1L16.5,27.45L16.55,27.97L16.7,28.46L16.95,28.92L17.28,29.32L17.68,29.65L18.14,29.9L18.63,30.05L19.15,30.1L21.1,30.1L21.1,28.6L19.15,28.6L18.93,28.58L18.71,28.51L18.51,28.41L18.34,28.26L18.19,28.09L18.09,27.89L18.02,27.67L18,27.45L18,26.1Z" fill="#28ccc0"/><path d="M23.5,10.1L23.5,8.75L23.55,8.23L23.7,7.74L23.95,7.28L24.28,6.88L24.68,6.55L25.14,6.3L25.63,6.15L26.15,6.1L28.1,6.1L28.1,7.6L26.15,7.6L25.93,7.62L25.71,7.69L25.51,7.79L25.34,7.94L25.19,8.11L25.09,8.31L25.02,8.53L25,8.75L25,10.1Z" fill="#f4c83c"/><path d="M30.5,26.1L30.5,27.45L30.55,27.97L30.7,28.46L30.95,28.92L31.28,29.32L31.68,29.65L32.14,29.9L32.63,30.05L33.15,30.1L35.1,30.1L35.1,28.6L33.15,28.6L32.93,28.58L32.71,28.51L32.51,28.41L32.34,28.26L32.19,28.09L32.09,27.89L32.02,27.67L32,27.45L32,26.1Z" fill="#6898ff"/><path d="M37.5,10.1L37.5,8.75L37.55,8.23L37.7,7.74L37.95,7.28L38.28,6.88L38.68,6.55L39.14,6.3L39.63,6.15L40.15,6.1L42.1,6.1L42.1,7.6L40.15,7.6L39.93,7.62L39.71,7.69L39.51,7.79L39.34,7.94L39.19,8.11L39.09,8.31L39.02,8.53L39,8.75L39,10.1Z" fill="#ff8840"/><path d="M44.5,26.1L44.5,27.45L44.55,27.97L44.7,28.46L44.95,28.92L45.28,29.32L45.68,29.65L46.14,29.9L46.63,30.05L47.15,30.1L49.1,30.1L49.1,28.6L47.15,28.6L46.93,28.58L46.71,28.51L46.51,28.41L46.34,28.26L46.19,28.09L46.09,27.89L46.02,27.67L46,27.45L46,26.1Z" fill="#28af50"/><path d="M0,6.1L4,6.1L4,9.1L0,9.1Z" fill="#b288ff"/><path d="M0,12.1L4,12.1L4,15.1L0,15.1Z" fill="#b288ff"/><path d="M0,18.1L4,18.1L4,21.1L0,21.1Z" fill="#b288ff"/><path d="M0,24.1L4,24.1L4,27.1L0,27.1Z" fill="#b288ff"/><path d="M7,9.1L11,9.1L11,12.1L7,12.1Z" fill="#ff5caa"/><path d="M7,15.1L11,15.1L11,18.1L7,18.1Z" fill="#ff5caa"/><path d="M7,21.1L11,21.1L11,24.1L7,24.1Z" fill="#ff5caa"/><path d="M7,27.1L11,27.1L11,30.1L7,30.1Z" fill="#ff5caa"/><path d="M14,6.1L18,6.1L18,9.1L14,9.1Z" fill="#28ccc0"/><path d="M14,12.1L18,12.1L18,15.1L14,15.1Z" fill="#28ccc0"/><path d="M14,18.1L18,18.1L18,21.1L14,21.1Z" fill="#28ccc0"/><path d="M14,24.1L18,24.1L18,27.1L14,27.1Z" fill="#28ccc0"/><path d="M21,9.1L25,9.1L25,12.1L21,12.1Z" fill="#f4c83c"/><path d="M21,15.1L25,15.1L25,18.1L21,18.1Z" fill="#f4c83c"/><path d="M21,21.1L25,21.1L25,24.1L21,24.1Z" fill="#f4c83c"/><path d="M21,27.1L25,27.1L25,30.1L21,30.1Z" fill="#f4c83c"/><path d="M28,6.1L32,6.1L32,9.1L28,9.1Z" fill="#6898ff"/><path d="M28,12.1L32,12.1L32,15.1L28,15.1Z" fill="#6898ff"/><path d="M28,18.1L32,18.1L32,21.1L28,21.1Z" fill="#6898ff"/><path d="M28,24.1L32,24.1L32,27.1L28,27.1Z" fill="#6898ff"/><path d="M35,9.1L39,9.1L39,12.1L35,12.1Z" fill="#ff8840"/><path d="M35,15.1L39,15.1L39,18.1L35,18.1Z" fill="#ff8840"/><path d="M35,21.1L39,21.1L39,24.1L35,24.1Z" fill="#ff8840"/><path d="M35,27.1L39,27.1L39,30.1L35,30.1Z" fill="#ff8840"/><path d="M42,6.1L46,6.1L46,9.1L42,9.1Z" fill="#28af50"/><path d="M42,12.1L46,12.1L46,15.1L42,15.1Z" fill="#28af50"/><path d="M42,18.1L46,18.1L46,21.1L42,21.1Z" fill="#28af50"/><path d="M42,24.1L46,24.1L46,27.1L42,27.1Z" fill="#28af50"/><path d="M49,9.1L53,9.1L53,12.1L49,12.1Z" fill="#d6b088"/><path d="M49,15.1L53,15.1L53,18.1L49,18.1Z" fill="#d6b088"/><path d="M49,21.1L53,21.1L53,24.1L49,24.1Z" fill="#d6b088"/><path d="M49,27.1L53,27.1L53,30.1L49,30.1Z" fill="#d6b088"/></g><text x="120" y="200" font-size="19" fill="#ebebee" text-anchor="middle">0.47-4</text></svg><p>Turn the FM-1 off and on. The version is on its screen for a moment, under the threads. In 0.47-3 and older, it's after the word CONTROL.</p></div>
+    </div>
+    <div class="row"><button class="plain" type="button">Close</button><button>Next<span class="sr"> (opens GitHub in a new tab)</span></button></div>
+  </form>
+</dialog>
+<script type="module">
+// SPDX-License-Identifier: MPL-2.0
+// Report an issue (report.html): what GitHub's page for a new one opens with, and the device that this page is open on.
+
+/* only what was chosen goes in the address: what happened is written on GitHub. firmware: null if it isn't ours */
+function newIssue(repo, { synth, place, tag, firmware }) {
+  const body = `- **Synth:** ${synth}
+- **Where:** ${place}
+${firmware ? `- **Firmware version:** ${firmware}\n` : ""}
+### What happened
+
+
+
+### What I expected
+
+
+
+### How to make it happen again
+
+1.${" "}
+
+### Photo or video
+
+<!-- Add one here if it helps. -->
+`;
+  return `${repo}/issues/new?title=${encodeURIComponent(`[${tag}] `)}&body=${encodeURIComponent(body)}`;
+}
+
+/* by what the browser says of itself: a phone or a tablet, or "" on a computer, as it may have happened on any device. iPads, and
+   iPhones that ask for computers' pages, say they are a Mac, which has no touch screen; side: the screen's shorter one, in CSS pixels */
+function deviceOf(agent, fingers, side) {
+  if (/iPhone|iPod/.test(agent)) return "iPhone";
+  if (/iPad/.test(agent)) return "iPad";
+  if (/Macintosh/.test(agent) && fingers > 1) return side < 600 ? "iPhone" : "iPad";
+  if (/Android/.test(agent)) return /Mobile/.test(agent) ? "Android phone" : "Android tablet";
+  return "";
+}
+const dialog = document.getElementById("report"), [synth, place, version] = dialog.querySelectorAll("select");
+const tip = dialog.querySelector(".tip"), told = document.getElementById("report-told"), name = (select) => select.selectedOptions[0].text;
+document.querySelector(".report-tab").addEventListener("click", () => {
+  place.value ||= deviceOf(navigator.userAgent, navigator.maxTouchPoints, Math.min(screen.width, screen.height));
+  dialog.showModal();
+});
+dialog.querySelector(".plain").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+/* (another firmware's version isn't one of these) */
+synth.addEventListener("change", () => { document.getElementById("report-ours").hidden = version.disabled = synth.value === "other"; });
+dialog.querySelector("form").addEventListener("submit", () => {
+  open(newIssue("https://github.com/gabrii/SPOOL-8", { synth: name(synth), place: name(place), tag: place.value, firmware: version.disabled ? null : name(version) }), "_blank", "noopener");
+});
+
+/* the "?": under the mouse, with the focus, or pressed (again, or anywhere else: away). Escape closes it first, and then the dialog */
+let was = false;
+const show = (on) => { told.hidden = !on; };
+for (const e of [tip, told]) {
+  e.addEventListener("pointerenter", (ev) => { if (ev.pointerType === "mouse") show(true); });
+  e.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse" && !told.contains(ev.relatedTarget) && !tip.contains(ev.relatedTarget)) show(false); });
+}
+tip.addEventListener("pointerdown", (e) => { was = e.pointerType !== "mouse" && !told.hidden; });
+tip.addEventListener("click", () => { tip.focus(); show(!was); was = false; });          /* (Safari doesn't focus a button that is pressed) */
+tip.addEventListener("focus", () => show(true));
+tip.addEventListener("blur", () => show(false));
+dialog.addEventListener("close", () => show(false));
+dialog.addEventListener("keydown", (e) => { if (e.key === "Escape" && !told.hidden) { e.preventDefault(); show(false); } });
+</script>
+</body>
+</html>

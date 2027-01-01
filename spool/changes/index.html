@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new in SPOOL-8</title>
+<meta name="description" content="What changed in each version of SPOOL-8.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  body { background: var(--bg); color: var(--fg); margin: 0; padding: 0 16px;
+         font: 16px/1.6 "Barlow", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 16px 0 64px; }
+  h1 { font: 700 2.2rem/1.1 "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 12px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  details { border-top: 1px solid var(--rule); padding: 0 0 4px; }
+  details:last-child { border-bottom: 1px solid var(--rule); }
+  summary { cursor: pointer; padding: 12px 0; }
+  summary h2 { display: inline; font-size: 19px; font-weight: 600; margin: 0 10px 0 4px; }
+  summary time { color: var(--dim); font-size: 14px; }
+
+  .changes h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+  .changes h4 { font-size: 14px; font-weight: 600; color: var(--dim); margin: 16px 0 6px; }
+  .changes ul { margin: 0 0 14px; padding-left: 20px; }
+  .changes li { margin: 0 0 6px; }
+  .changes a, .which a { color: var(--accent); }
+  .changes { overflow-wrap: anywhere; }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%20-11.45%2053%2053%22%3E%3Cpath%20d%3D%22M0%2C7.1L0%2C2.65L0.05%2C2.13L0.2%2C1.64L0.45%2C1.18L0.78%2C0.78L1.18%2C0.45L1.64%2C0.2L2.13%2C0.05L2.65%2C0L2.65%2C0L4.22%2C0.01L5.8%2C0.05L7.37%2C0.11L8.94%2C0.19L10.52%2C0.29L12.09%2C0.41L13.66%2C0.55L15.24%2C0.69L16.81%2C0.84L18.38%2C1L19.96%2C1.16L21.53%2C1.31L23.1%2C1.45L24.68%2C1.59L26.25%2C1.71L27.82%2C1.81L29.4%2C1.89L30.97%2C1.95L32.55%2C1.99L34.12%2C2L35.69%2C1.99L37.27%2C1.95L38.84%2C1.89L40.41%2C1.81L41.99%2C1.71L43.56%2C1.59L45.13%2C1.45L46.71%2C1.31L48.28%2C1.16L49.85%2C1L51.43%2C0.84L53%2C0.69L53%2C2.19L51.43%2C2.34L49.85%2C2.5L48.28%2C2.66L46.71%2C2.81L45.13%2C2.95L43.56%2C3.09L41.99%2C3.21L40.41%2C3.31L38.84%2C3.39L37.27%2C3.45L35.69%2C3.49L34.12%2C3.5L32.55%2C3.49L30.97%2C3.45L29.4%2C3.39L27.82%2C3.31L26.25%2C3.21L24.68%2C3.09L23.1%2C2.95L21.53%2C2.81L19.96%2C2.66L18.38%2C2.5L16.81%2C2.34L15.24%2C2.19L13.66%2C2.05L12.09%2C1.91L10.52%2C1.79L8.94%2C1.69L7.37%2C1.61L5.8%2C1.55L4.22%2C1.51L2.65%2C1.5L2.65%2C1.5L2.43%2C1.52L2.21%2C1.59L2.01%2C1.69L1.84%2C1.84L1.69%2C2.01L1.59%2C2.21L1.52%2C2.43L1.5%2C2.65L1.5%2C7.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M2.5%2C26.1L2.5%2C27.45L2.55%2C27.97L2.7%2C28.46L2.95%2C28.92L3.28%2C29.32L3.68%2C29.65L4.14%2C29.9L4.63%2C30.05L5.15%2C30.1L7.1%2C30.1L7.1%2C28.6L5.15%2C28.6L4.93%2C28.58L4.71%2C28.51L4.51%2C28.41L4.34%2C28.26L4.19%2C28.09L4.09%2C27.89L4.02%2C27.67L4%2C27.45L4%2C26.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M9.5%2C10.1L9.5%2C8.75L9.55%2C8.23L9.7%2C7.74L9.95%2C7.28L10.28%2C6.88L10.68%2C6.55L11.14%2C6.3L11.63%2C6.15L12.15%2C6.1L14.1%2C6.1L14.1%2C7.6L12.15%2C7.6L11.93%2C7.62L11.71%2C7.69L11.51%2C7.79L11.34%2C7.94L11.19%2C8.11L11.09%2C8.31L11.02%2C8.53L11%2C8.75L11%2C10.1Z%22%20fill%3D%22%23ff5caa%22/%3E%3Cpath%20d%3D%22M16.5%2C26.1L16.5%2C27.45L16.55%2C27.97L16.7%2C28.46L16.95%2C28.92L17.28%2C29.32L17.68%2C29.65L18.14%2C29.9L18.63%2C30.05L19.15%2C30.1L21.1%2C30.1L21.1%2C28.6L19.15%2C28.6L18.93%2C28.58L18.71%2C28.51L18.51%2C28.41L18.34%2C28.26L18.19%2C28.09L18.09%2C27.89L18.02%2C27.67L18%2C27.45L18%2C26.1Z%22%20fill%3D%22%2328ccc0%22/%3E%3Cpath%20d%3D%22M23.5%2C10.1L23.5%2C8.75L23.55%2C8.23L23.7%2C7.74L23.95%2C7.28L24.28%2C6.88L24.68%2C6.55L25.14%2C6.3L25.63%2C6.15L26.15%2C6.1L28.1%2C6.1L28.1%2C7.6L26.15%2C7.6L25.93%2C7.62L25.71%2C7.69L25.51%2C7.79L25.34%2C7.94L25.19%2C8.11L25.09%2C8.31L25.02%2C8.53L25%2C8.75L25%2C10.1Z%22%20fill%3D%22%23f4c83c%22/%3E%3Cpath%20d%3D%22M30.5%2C26.1L30.5%2C27.45L30.55%2C27.97L30.7%2C28.46L30.95%2C28.92L31.28%2C29.32L31.68%2C29.65L32.14%2C29.9L32.63%2C30.05L33.15%2C30.1L35.1%2C30.1L35.1%2C28.6L33.15%2C28.6L32.93%2C28.58L32.71%2C28.51L32.51%2C28.41L32.34%2C28.26L32.19%2C28.09L32.09%2C27.89L32.02%2C27.67L32%2C27.45L32%2C26.1Z%22%20fill%3D%22%236898ff%22/%3E%3Cpath%20d%3D%22M37.5%2C10.1L37.5%2C8.75L37.55%2C8.23L37.7%2C7.74L37.95%2C7.28L38.28%2C6.88L38.68%2C6.55L39.14%2C6.3L39.63%2C6.15L40.15%2C6.1L42.1%2C6.1L42.1%2C7.6L40.15%2C7.6L39.93%2C7.62L39.71%2C7.69L39.51%2C7.79L39.34%2C7.94L39.19%2C8.11L39.09%2C8.31L39.02%2C8.53L39%2C8.75L39%2C10.1Z%22%20fill%3D%22%23ff8840%22/%3E%3Cpath%20d%3D%22M44.5%2C26.1L44.5%2C27.45L44.55%2C27.97L44.7%2C28.46L44.95%2C28.92L45.28%2C29.32L45.68%2C29.65L46.14%2C29.9L46.63%2C30.05L47.15%2C30.1L49.1%2C30.1L49.1%2C28.6L47.15%2C28.6L46.93%2C28.58L46.71%2C28.51L46.51%2C28.41L46.34%2C28.26L46.19%2C28.09L46.09%2C27.89L46.02%2C27.67L46%2C27.45L46%2C26.1Z%22%20fill%3D%22%2328af50%22/%3E%3Cpath%20d%3D%22M0%2C6.1L4%2C6.1L4%2C9.1L0%2C9.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M0%2C12.1L4%2C12.1L4%2C15.1L0%2C15.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M0%2C18.1L4%2C18.1L4%2C21.1L0%2C21.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M0%2C24.1L4%2C24.1L4%2C27.1L0%2C27.1Z%22%20fill%3D%22%23b288ff%22/%3E%3Cpath%20d%3D%22M7%2C9.1L11%2C9.1L11%2C12.1L7%2C12.1Z%22%20fill%3D%22%23ff5caa%22/%3E%3Cpath%20d%3D%22M7%2C15.1L11%2C15.1L11%2C18.1L7%2C18.1Z%22%20fill%3D%22%23ff5caa%22/%3E%3Cpath%20d%3D%22M7%2C21.1L11%2C21.1L11%2C24.1L7%2C24.1Z%22%20fill%3D%22%23ff5caa%22/%3E%3Cpath%20d%3D%22M7%2C27.1L11%2C27.1L11%2C30.1L7%2C30.1Z%22%20fill%3D%22%23ff5caa%22/%3E%3Cpath%20d%3D%22M14%2C6.1L18%2C6.1L18%2C9.1L14%2C9.1Z%22%20fill%3D%22%2328ccc0%22/%3E%3Cpath%20d%3D%22M14%2C12.1L18%2C12.1L18%2C15.1L14%2C15.1Z%22%20fill%3D%22%2328ccc0%22/%3E%3Cpath%20d%3D%22M14%2C18.1L18%2C18.1L18%2C21.1L14%2C21.1Z%22%20fill%3D%22%2328ccc0%22/%3E%3Cpath%20d%3D%22M14%2C24.1L18%2C24.1L18%2C27.1L14%2C27.1Z%22%20fill%3D%22%2328ccc0%22/%3E%3Cpath%20d%3D%22M21%2C9.1L25%2C9.1L25%2C12.1L21%2C12.1Z%22%20fill%3D%22%23f4c83c%22/%3E%3Cpath%20d%3D%22M21%2C15.1L25%2C15.1L25%2C18.1L21%2C18.1Z%22%20fill%3D%22%23f4c83c%22/%3E%3Cpath%20d%3D%22M21%2C21.1L25%2C21.1L25%2C24.1L21%2C24.1Z%22%20fill%3D%22%23f4c83c%22/%3E%3Cpath%20d%3D%22M21%2C27.1L25%2C27.1L25%2C30.1L21%2C30.1Z%22%20fill%3D%22%23f4c83c%22/%3E%3Cpath%20d%3D%22M28%2C6.1L32%2C6.1L32%2C9.1L28%2C9.1Z%22%20fill%3D%22%236898ff%22/%3E%3Cpath%20d%3D%22M28%2C12.1L32%2C12.1L32%2C15.1L28%2C15.1Z%22%20fill%3D%22%236898ff%22/%3E%3Cpath%20d%3D%22M28%2C18.1L32%2C18.1L32%2C21.1L28%2C21.1Z%22%20fill%3D%22%236898ff%22/%3E%3Cpath%20d%3D%22M28%2C24.1L32%2C24.1L32%2C27.1L28%2C27.1Z%22%20fill%3D%22%236898ff%22/%3E%3Cpath%20d%3D%22M35%2C9.1L39%2C9.1L39%2C12.1L35%2C12.1Z%22%20fill%3D%22%23ff8840%22/%3E%3Cpath%20d%3D%22M35%2C15.1L39%2C15.1L39%2C18.1L35%2C18.1Z%22%20fill%3D%22%23ff8840%22/%3E%3Cpath%20d%3D%22M35%2C21.1L39%2C21.1L39%2C24.1L35%2C24.1Z%22%20fill%3D%22%23ff8840%22/%3E%3Cpath%20d%3D%22M35%2C27.1L39%2C27.1L39%2C30.1L35%2C30.1Z%22%20fill%3D%22%23ff8840%22/%3E%3Cpath%20d%3D%22M42%2C6.1L46%2C6.1L46%2C9.1L42%2C9.1Z%22%20fill%3D%22%2328af50%22/%3E%3Cpath%20d%3D%22M42%2C12.1L46%2C12.1L46%2C15.1L42%2C15.1Z%22%20fill%3D%22%2328af50%22/%3E%3Cpath%20d%3D%22M42%2C18.1L46%2C18.1L46%2C21.1L42%2C21.1Z%22%20fill%3D%22%2328af50%22/%3E%3Cpath%20d%3D%22M42%2C24.1L46%2C24.1L46%2C27.1L42%2C27.1Z%22%20fill%3D%22%2328af50%22/%3E%3Cpath%20d%3D%22M49%2C9.1L53%2C9.1L53%2C12.1L49%2C12.1Z%22%20fill%3D%22%23d6b088%22/%3E%3Cpath%20d%3D%22M49%2C15.1L53%2C15.1L53%2C18.1L49%2C18.1Z%22%20fill%3D%22%23d6b088%22/%3E%3Cpath%20d%3D%22M49%2C21.1L53%2C21.1L53%2C24.1L49%2C24.1Z%22%20fill%3D%22%23d6b088%22/%3E%3Cpath%20d%3D%22M49%2C27.1L53%2C27.1L53%2C30.1L49%2C30.1Z%22%20fill%3D%22%23d6b088%22/%3E%3C/svg%3E">
+<style>
+:root { --ground: #f4f3f1; --bg: #f4f3f1; --card: #ffffff; --panel: #ffffff; --now: #e8e7e4; --rule: #dcdbd8; --line: #dcdbd8; --muted: #5f5f67; --dim: #5f5f67; --ink: #1c1c20; --fg: #1c1c20; --accent: #b0285f; --on-accent: #ffffff; --keytext: #ffffff; --teal: #2a7a72; --bad: #b3261e; --red: #b3261e; --focus: #2f5f9a; --wave: #9a9aa2; --key: #1c1c20; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --ground: #101014; --bg: #101014; --card: #18181e; --panel: #18181e; --now: #26262e; --rule: #2e2e36; --line: #2e2e36; --muted: #a2a2aa; --dim: #a2a2aa; --ink: #ebebee; --fg: #ebebee; --accent: #ff5caa; --on-accent: #1a0010; --keytext: #1a0010; --teal: #46aaa0; --bad: #ff8a80; --red: #ff8a80; --focus: #8fb4e0; --wave: #5a5a62; --key: #ebebee; color-scheme: dark; } }
+body { padding-top: 0; padding-inline: 24px; }
+.sp-top { background: #000; box-shadow: 0 0 0 100vmax #000; clip-path: inset(0 -100vmax); margin-bottom: 2.6rem; }
+.sp-top > div { max-width: 65rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 2rem; padding: .95rem 0;
+                font: 600 1rem/1.6 "Barlow", "Helvetica Neue", Arial, sans-serif; }
+.sp-top a { color: #a2a2aa; text-decoration: none; }
+.sp-top a:hover, .sp-top a[aria-current] { color: #ebebee; }
+.sp-top a:focus-visible { outline: 3px solid #8fb4e0; outline-offset: 3px; border-radius: 4px; }
+.sp-top .sp-brand { display: inline-flex; align-items: center; gap: .7rem; color: #ebebee; font: 700 1.45rem/1 "Barlow Semi Condensed", "Barlow", sans-serif; }
+.sp-top .sp-brand svg { height: 1.75rem; width: auto; }
+.sp-top nav { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; margin-left: auto; }
+@media (max-width: 58rem) { .sp-top > div { column-gap: 1rem; } .sp-top nav { column-gap: .9rem; } }
+@media (max-width: 51.4rem) { .sp-top nav { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header class="sp-top"><div><a class="sp-brand" href="../"><svg viewBox="0 0 53 30.1" aria-hidden="true"><path d="M0,7.1L0,2.65L0.05,2.13L0.2,1.64L0.45,1.18L0.78,0.78L1.18,0.45L1.64,0.2L2.13,0.05L2.65,0L2.65,0L4.22,0.01L5.8,0.05L7.37,0.11L8.94,0.19L10.52,0.29L12.09,0.41L13.66,0.55L15.24,0.69L16.81,0.84L18.38,1L19.96,1.16L21.53,1.31L23.1,1.45L24.68,1.59L26.25,1.71L27.82,1.81L29.4,1.89L30.97,1.95L32.55,1.99L34.12,2L35.69,1.99L37.27,1.95L38.84,1.89L40.41,1.81L41.99,1.71L43.56,1.59L45.13,1.45L46.71,1.31L48.28,1.16L49.85,1L51.43,0.84L53,0.69L53,2.19L51.43,2.34L49.85,2.5L48.28,2.66L46.71,2.81L45.13,2.95L43.56,3.09L41.99,3.21L40.41,3.31L38.84,3.39L37.27,3.45L35.69,3.49L34.12,3.5L32.55,3.49L30.97,3.45L29.4,3.39L27.82,3.31L26.25,3.21L24.68,3.09L23.1,2.95L21.53,2.81L19.96,2.66L18.38,2.5L16.81,2.34L15.24,2.19L13.66,2.05L12.09,1.91L10.52,1.79L8.94,1.69L7.37,1.61L5.8,1.55L4.22,1.51L2.65,1.5L2.65,1.5L2.43,1.52L2.21,1.59L2.01,1.69L1.84,1.84L1.69,2.01L1.59,2.21L1.52,2.43L1.5,2.65L1.5,7.1Z" fill="#b288ff"/><path d="M2.5,26.1L2.5,27.45L2.55,27.97L2.7,28.46L2.95,28.92L3.28,29.32L3.68,29.65L4.14,29.9L4.63,30.05L5.15,30.1L7.1,30.1L7.1,28.6L5.15,28.6L4.93,28.58L4.71,28.51L4.51,28.41L4.34,28.26L4.19,28.09L4.09,27.89L4.02,27.67L4,27.45L4,26.1Z" fill="#b288ff"/><path d="M9.5,10.1L9.5,8.75L9.55,8.23L9.7,7.74L9.95,7.28L10.28,6.88L10.68,6.55L11.14,6.3L11.63,6.15L12.15,6.1L14.1,6.1L14.1,7.6L12.15,7.6L11.93,7.62L11.71,7.69L11.51,7.79L11.34,7.94L11.19,8.11L11.09,8.31L11.02,8.53L11,8.75L11,10.1Z" fill="#ff5caa"/><path d="M16.5,26.1L16.5,27.45L16.55,27.97L16.7,28.46L16.95,28.92L17.28,29.32L17.68,29.65L18.14,29.9L18.63,30.05L19.15,30.1L21.1,30.1L21.1,28.6L19.15,28.6L18.93,28.58L18.71,28.51L18.51,28.41L18.34,28.26L18.19,28.09L18.09,27.89L18.02,27.67L18,27.45L18,26.1Z" fill="#28ccc0"/><path d="M23.5,10.1L23.5,8.75L23.55,8.23L23.7,7.74L23.95,7.28L24.28,6.88L24.68,6.55L25.14,6.3L25.63,6.15L26.15,6.1L28.1,6.1L28.1,7.6L26.15,7.6L25.93,7.62L25.71,7.69L25.51,7.79L25.34,7.94L25.19,8.11L25.09,8.31L25.02,8.53L25,8.75L25,10.1Z" fill="#f4c83c"/><path d="M30.5,26.1L30.5,27.45L30.55,27.97L30.7,28.46L30.95,28.92L31.28,29.32L31.68,29.65L32.14,29.9L32.63,30.05L33.15,30.1L35.1,30.1L35.1,28.6L33.15,28.6L32.93,28.58L32.71,28.51L32.51,28.41L32.34,28.26L32.19,28.09L32.09,27.89L32.02,27.67L32,27.45L32,26.1Z" fill="#6898ff"/><path d="M37.5,10.1L37.5,8.75L37.55,8.23L37.7,7.74L37.95,7.28L38.28,6.88L38.68,6.55L39.14,6.3L39.63,6.15L40.15,6.1L42.1,6.1L42.1,7.6L40.15,7.6L39.93,7.62L39.71,7.69L39.51,7.79L39.34,7.94L39.19,8.11L39.09,8.31L39.02,8.53L39,8.75L39,10.1Z" fill="#ff8840"/><path d="M44.5,26.1L44.5,27.45L44.55,27.97L44.7,28.46L44.95,28.92L45.28,29.32L45.68,29.65L46.14,29.9L46.63,30.05L47.15,30.1L49.1,30.1L49.1,28.6L47.15,28.6L46.93,28.58L46.71,28.51L46.51,28.41L46.34,28.26L46.19,28.09L46.09,27.89L46.02,27.67L46,27.45L46,26.1Z" fill="#28af50"/><path d="M0,6.1L4,6.1L4,9.1L0,9.1Z" fill="#b288ff"/><path d="M0,12.1L4,12.1L4,15.1L0,15.1Z" fill="#b288ff"/><path d="M0,18.1L4,18.1L4,21.1L0,21.1Z" fill="#b288ff"/><path d="M0,24.1L4,24.1L4,27.1L0,27.1Z" fill="#b288ff"/><path d="M7,9.1L11,9.1L11,12.1L7,12.1Z" fill="#ff5caa"/><path d="M7,15.1L11,15.1L11,18.1L7,18.1Z" fill="#ff5caa"/><path d="M7,21.1L11,21.1L11,24.1L7,24.1Z" fill="#ff5caa"/><path d="M7,27.1L11,27.1L11,30.1L7,30.1Z" fill="#ff5caa"/><path d="M14,6.1L18,6.1L18,9.1L14,9.1Z" fill="#28ccc0"/><path d="M14,12.1L18,12.1L18,15.1L14,15.1Z" fill="#28ccc0"/><path d="M14,18.1L18,18.1L18,21.1L14,21.1Z" fill="#28ccc0"/><path d="M14,24.1L18,24.1L18,27.1L14,27.1Z" fill="#28ccc0"/><path d="M21,9.1L25,9.1L25,12.1L21,12.1Z" fill="#f4c83c"/><path d="M21,15.1L25,15.1L25,18.1L21,18.1Z" fill="#f4c83c"/><path d="M21,21.1L25,21.1L25,24.1L21,24.1Z" fill="#f4c83c"/><path d="M21,27.1L25,27.1L25,30.1L21,30.1Z" fill="#f4c83c"/><path d="M28,6.1L32,6.1L32,9.1L28,9.1Z" fill="#6898ff"/><path d="M28,12.1L32,12.1L32,15.1L28,15.1Z" fill="#6898ff"/><path d="M28,18.1L32,18.1L32,21.1L28,21.1Z" fill="#6898ff"/><path d="M28,24.1L32,24.1L32,27.1L28,27.1Z" fill="#6898ff"/><path d="M35,9.1L39,9.1L39,12.1L35,12.1Z" fill="#ff8840"/><path d="M35,15.1L39,15.1L39,18.1L35,18.1Z" fill="#ff8840"/><path d="M35,21.1L39,21.1L39,24.1L35,24.1Z" fill="#ff8840"/><path d="M35,27.1L39,27.1L39,30.1L35,30.1Z" fill="#ff8840"/><path d="M42,6.1L46,6.1L46,9.1L42,9.1Z" fill="#28af50"/><path d="M42,12.1L46,12.1L46,15.1L42,15.1Z" fill="#28af50"/><path d="M42,18.1L46,18.1L46,21.1L42,21.1Z" fill="#28af50"/><path d="M42,24.1L46,24.1L46,27.1L42,27.1Z" fill="#28af50"/><path d="M49,9.1L53,9.1L53,12.1L49,12.1Z" fill="#d6b088"/><path d="M49,15.1L53,15.1L53,18.1L49,18.1Z" fill="#d6b088"/><path d="M49,21.1L53,21.1L53,24.1L49,24.1Z" fill="#d6b088"/><path d="M49,27.1L53,27.1L53,30.1L49,30.1Z" fill="#d6b088"/></svg><span>SPOOL-8</span></a><nav aria-label="SPOOL-8"><a href="../features/">Features</a><a href="../#install">Install</a><a href="../#app">App</a><a href="../samples/">Samples</a><a href="../backup/">Backup</a><a href="../manual/">Manual</a><a href="../changes/" aria-current="page">What's new</a><a href="https://github.com/gabrii/SPOOL-8">Source</a></nav></div></header>
+<main>
+<h1>What's new</h1>
+<p>Choose a version to see what changed. To get the latest one, <a href="../#install">install SPOOL-8</a>. Each one also has what was new in LOOM-8 up to then, which is on <a href="https://charlesvestal.github.io/fm1-loom/changes/">LOOM-8's own page</a>.</p>
+<div class="changes">
+<details id="v0.47-4" open>
+<summary><h2>0.47-4</h2> <time datetime="2027-01-01">January 1, 2027</time></summary>
+<p>LOOM-8 Control has a new name: <strong>SPOOL-8</strong>. It is still made from Charles Vestal&#x27;s <a href="https://github.com/charlesvestal/fm1-loom">LOOM-8</a>, and now nobody has to guess which of the two they have. Your projects and sounds stay as they are.</p>
+<h3>New since 0.47-3</h3>
+<ul>
+<li>A new logo, LOOM-8&#x27;s eight threads wound into one. The FM-1 shows it when it starts, over the version.</li>
+<li>Over USB the FM-1 is now called <code>SPOOL-8 FM-1</code>. Some computers keep showing the old name for an FM-1 they have seen before. That does no harm.</li>
+<li>The site is at <strong><a href="https://gabrii.com/spool/">https://gabrii.com/spool/</a></strong>. The old links go on to it.</li>
+<li><strong>Report an issue</strong> is a tab at the side of every page of the site. It opens a GitHub issue with your device and version filled in.</li>
+</ul>
+<p>Coming from a version before 0.47? Read <a href="#v0.47">its notes</a> too: some saved steps may sound different.</p>
+<p><a href="https://github.com/gabrii/SPOOL-8/releases/tag/spool-0.47-4">Its files and how to install it</a></p>
+</details>
+<details id="v0.47-3">
+<summary><h2>0.47-3</h2> <time datetime="2027-01-01">January 1, 2027</time></summary>
+<p>Play bigger songs before the FM-1 runs out of breath. This version makes LOOM-8&#x27;s <strong>sound about a third lighter to run</strong>, fixes a crash when an effect is changed while it plays, and makes the <strong>app quicker to get around</strong>.</p>
+<h3>New since 0.47-2</h3>
+<p><strong>More notes at once</strong></p>
+<ul>
+<li>The engines, drums, effects and sequencer do the same work in about a third less time. On an FM-1, the three densest test songs went from 67.5 to 44.2 % of the time there is.</li>
+<li>So more plays together before the FM-1 has to cut voices. A test song that brought LOOM-8 0.47 down to 8 voices, with gaps in the sound, now plays with all 16.</li>
+<li>Your projects sound the same.</li>
+</ul>
+<p><strong>Fixes on the FM-1</strong></p>
+<ul>
+<li>Changing the Master FX to a delay while it played could crash the FM-1, if the delay&#x27;s smear was up.</li>
+<li>Changing a send&#x27;s effect while it plays no longer cuts every voice, clicks or lets out a burst of noise.</li>
+<li>Juno no longer plays a wrong sample now and then.</li>
+</ul>
+<p><strong>In the app</strong></p>
+<ul>
+<li>Beside the FM-1&#x27;s screen there is a tab for each page. Tap one, or swipe over the screen for the next.</li>
+<li>Tap the header to change what it says: the button, the page, the preset and the engine each open a list.</li>
+<li>Solo and mute are on every track, on phones too.</li>
+<li>On small phones, Devices no longer cuts off its RESCAN button.</li>
+<li>Settings has a link to the <a href="https://gabrii.com/loom/privacy/">privacy policy</a>: the app collects nothing.</li>
+</ul>
+<p>Coming from a version before 0.47? Read <a href="https://github.com/gabrii/fm1-loom-control/releases/tag/lc-0.47">its notes</a> too: some saved steps may sound different.</p>
+<p><a href="https://github.com/gabrii/SPOOL-8/releases/tag/lc-0.47-3">Its files and how to install it</a></p>
+</details>
+<details id="v0.47-2">
+<summary><h2>0.47-2</h2> <time datetime="2026-12-31">December 31, 2026</time></summary>
+<p>See your FM-1&#x27;s screen in the app, sharp at any size. This version adds the <strong>screen mirror</strong>, and fixes an undo that could hang the FM-1.</p>
+<h3>New since 0.47</h3>
+<p><strong>The FM-1&#x27;s screen in the app</strong></p>
+<ul>
+<li>Tap the button with the small screen, at the top right. The page your FM-1 shows appears over its four knobs, and follows as you play.</li>
+<li>It is drawn by the app, not sent as a picture, so it stays sharp on a phone, a tablet or a big monitor.</li>
+<li>It works over Bluetooth and USB, on every page, and shows the FM-1&#x27;s small type even if yours is set to large.</li>
+</ul>
+<p><strong>Fixes on the FM-1</strong></p>
+<ul>
+<li>Undoing the sound of a track that weaves could hang the FM-1. If you use Weave, this alone is worth the update.</li>
+<li>Pages that kept an old picture now show what is there: keys held on Players, the playhead of a long MOD pattern, a step undone on Weave, a page&#x27;s name after another engine or player, and more. <a href="https://github.com/gabrii/fm1-loom-control/blob/loom-control/.scratch/upstream-bugs/README.md">The whole list</a>.</li>
+</ul>
+<p><strong>In the app</strong></p>
+<ul>
+<li>A track that sounds has a clearer mark in the track list.</li>
+<li>The app gets going again by itself after the FM-1 restarts.</li>
+</ul>
+<p><strong>On the site</strong></p>
+<ul>
+<li>The new <a href="https://gabrii.com/loom/features/">Features page</a> shows what LOOM-8 Control adds, with chord pads you can play in the browser.</li>
+</ul>
+<p>Coming from a version before 0.47? Read <a href="https://github.com/gabrii/fm1-loom-control/releases/tag/lc-0.47">its notes</a> too: some saved steps may sound different.</p>
+<p><a href="https://github.com/gabrii/SPOOL-8/releases/tag/lc-0.47-2">Its files and how to install it</a></p>
+</details>
+<details id="v0.47">
+<summary><h2>0.47</h2> <time datetime="2026-12-31">December 31, 2026</time></summary>
+<p>Play a whole chord with one finger. This version adds <strong>ready-made chords on the FM-1&#x27;s first eight keys</strong>, and everything new in LOOM-8 0.46 and 0.47.</p>
+<h3>Before you update</h3>
+<ul>
+<li><strong>Back up your projects.</strong> This build has passed its tests on a computer, but it hasn&#x27;t been tried on an FM-1 yet.</li>
+<li><strong>Some saved steps may sound different.</strong> If a step changes its player, LFO type or Osc 2 wave, its other settings now start from that type&#x27;s defaults.</li>
+<li><strong>Going back to an older version?</strong> Steps with five or more notes play wrong notes there.</li>
+</ul>
+<h3>New since 0.45-2</h3>
+<p><strong>Chords</strong></p>
+<ul>
+<li>Press <code>ARP</code> and turn <code>SELECT</code> to Chords. Pick one of 24 sets, such as pop, soul, lofi, jazz or house, and each of the first eight keys plays a chord.</li>
+<li>The keys that go well after the last chord glow brighter.</li>
+<li>Change any chord&#x27;s root, type and inversion, and keep your own set.</li>
+<li>Choose a set on COND and one key moves the whole band. A track that follows in the new way, <code>chord</code>, plays COND&#x27;s whole chord from a single note.</li>
+<li>A step holds up to eight notes. Before, it was four.</li>
+<li><a href="https://gabrii.com/loom/manual/#chords">The manual shows how to use them</a>. The sets come from <a href="https://github.com/abektes/a22">A22</a>, by abektes.</li>
+</ul>
+<p><strong>On the FM-1</strong>, from <a href="https://charlesvestal.github.io/fm1-loom/changes/">LOOM-8 0.46 and 0.47</a></p>
+<ul>
+<li>Hold several steps and tap <code>SEL</code> to remove a note from all of them, clear them or paste to them. Their keys flash, and you can let go while the menu is open.</li>
+<li>To make a note longer, hold its step and tap a later one. Holding both only selects them.</li>
+<li>On Mix, hold <code>GLO</code> and press a black key to mute a track. The knobs stay on the track you chose.</li>
+<li>23 quiet presets are louder, and the Denim and Twill kits have punchier kicks.</li>
+<li>Reverb as a track&#x27;s insert distorts much less.</li>
+<li>Notes no longer get stuck when you change PLAY MODE while holding keys.</li>
+<li>Arp and LFO settings locked on a step no longer change when you load a project.</li>
+</ul>
+<p><strong>In the app</strong></p>
+<ul>
+<li>It knows the new Chords page, and its step pads follow the FM-1&#x27;s new way to select steps and set their length.</li>
+</ul>
+<p><strong>On the site</strong></p>
+<ul>
+<li>One button installs everything, LOOM-8&#x27;s sounds and drum breaks included.</li>
+<li><a href="https://gabrii.com/loom/manual/">The manual</a> and <a href="https://gabrii.com/loom/changes/">what&#x27;s new</a> have pages of their own.</li>
+</ul>
+<p><a href="https://github.com/gabrii/SPOOL-8/releases/tag/lc-0.47">Its files and how to install it</a></p>
+</details>
+<details id="v0.45-2">
+<summary><h2>0.45-2</h2> <time datetime="2026-12-29">December 29, 2026</time></summary>
+<p>New apps for LOOM-8 Control 0.45: a large screen for tablets and iPads, and a version for the browser. <strong>The firmware is the same as in 0.45</strong>, so if you have that on your FM-1, only update the app.</p>
+<h3>New since 0.45</h3>
+<p><strong>On an iPad or an Android tablet</strong></p>
+<ul>
+<li>The APC&#x27;s 40 pads and its buttons are on the screen, lit as on the APC and named by what they do. You can play without an APC, or with both together. Only its keys are missing.</li>
+<li><code>SOLO</code> beside every <code>MUTE</code>, and <code>HOME</code>, <code>SEL</code>, <code>UNDO</code> and <code>FULL VEL</code> with a button each.</li>
+<li>Knobs you can drag. A tap still opens the list or the slider.</li>
+<li>It works on its side and upright. You can hide the pads, for larger knobs.</li>
+</ul>
+<p><strong>In a browser, on a computer</strong></p>
+<ul>
+<li>The same large screen, with the FM-1 over USB or Bluetooth and the APC over USB.</li>
+<li>Play it with the mouse and the keyboard: <code>Space</code> plays, <code>R</code> records, <code>1</code> to <code>8</code> pick a track, and the wheel turns a knob. The keyboard works with an iPad and a tablet too.</li>
+<li>It goes on behind other windows, and opens without a network after the first visit.</li>
+<li>Chrome asks you to choose the FM-1 again for Bluetooth each time you load the page.</li>
+</ul>
+<p>On phones the app looks as it did.</p>
+<p><strong>Not tried yet on a real iPad or Android tablet</strong>, only in simulators. If you have one, <a href="https://github.com/gabrii/fm1-loom-control/issues/new">tell me how it goes</a>.</p>
+<p>What came with 0.45 itself is in <a href="https://github.com/gabrii/fm1-loom-control/releases/tag/lc-0.45">its own notes</a>.</p>
+<p><a href="https://github.com/gabrii/SPOOL-8/releases/tag/lc-0.45-2">Its files and how to install it</a></p>
+</details>
+<details id="v0.45">
+<summary><h2>0.45</h2> <time datetime="2026-12-28">December 28, 2026</time></summary>
+<p>Play <a href="https://github.com/charlesvestal/fm1-loom">LOOM-8</a> on the M-VAVE FM-1 from an Akai APC Key 25 MK2, with your tracks, knobs and meters on an Android phone or an iPhone. This version has all of LOOM-8 0.45.</p>
+<h3>New since 0.38-rc1</h3>
+<p><strong>On the APC Key 25</strong></p>
+<ul>
+<li>A 16-step sequencer for every track, with the pattern&#x27;s bars above the steps, tails for a step&#x27;s length, and knobs for a held step.</li>
+<li>Copy patterns, bars and scenes: hold one, then tap where it goes, also on another track. Undo works for them too.</li>
+<li>The knobs follow the FM-1: the top four are its encoders, the other four are whatever its screen shows.</li>
+<li>Conductor, Throws, Weave and Modulation have their patterns, steps and mutes, as the eight tracks do.</li>
+<li>Hold a drum and press up or down to swap only its sound.</li>
+<li>Shortcuts to the FM-1&#x27;s pages, its <code>SEL</code> menus and <code>HOME</code>.</li>
+</ul>
+<p><strong>In the app</strong></p>
+<ul>
+<li>It&#x27;s on iPhone too, with the same screens. There it works only while it&#x27;s on the screen; on Android also with the screen off.</li>
+<li>It uses the whole screen, and Devices looks for the FM-1 by itself for as long as it&#x27;s open.</li>
+<li>A new main screen that looks like the FM-1&#x27;s, with meters for every track.</li>
+<li>Tap a value to set it, or an engine to pick another.</li>
+<li>The FM-1&#x27;s <code>SEL</code> lists, as menus you can tap.</li>
+<li>Master is the same volume as the FM-1&#x27;s MASTER knob.</li>
+<li>A guide, with pictures, to what every pad, key and knob does.</li>
+</ul>
+<p><strong>On the FM-1</strong></p>
+<ul>
+<li>Everything in <a href="https://github.com/charlesvestal/fm1-loom/releases">LOOM-8 0.38 to 0.45</a>.</li>
+<li>A few small changes of our own, all listed in <a href="https://github.com/gabrii/fm1-loom-control#differences-from-upstream">Differences From Upstream</a>.</li>
+</ul>
+<p><a href="https://github.com/gabrii/SPOOL-8/releases/tag/lc-0.45">Its files and how to install it</a></p>
+</details>
+<details id="v0.38-rc1">
+<summary><h2>0.38-rc1</h2> <time datetime="2026-12-17">December 17, 2026</time></summary>
+<p>The second test version of <strong>LOOM-8 Control</strong>, with what LOOM-8 had new up to a little before 0.38.</p>
+<h3>New since 0.35-rc1</h3>
+<p><strong>On the FM-1</strong>, from <a href="https://github.com/charlesvestal/fm1-loom/releases">LOOM-8</a></p>
+<ul>
+<li><strong>Euclid</strong>, a new page under <code>SEQ</code>, gives a track hits of its own, spread evenly over the pattern.</li>
+<li><strong>Gate</strong>, a new effect, chops a held sound into a rhythm in time with your song.</li>
+<li><strong>Pump</strong> on the shared LFO: the tracks you pick get quieter for a moment on each kick.</li>
+<li>Strum can play a chord that you choose with a knob.</li>
+<li>Each drum has a filter envelope of its own, and you hear a kit while you look for one.</li>
+<li>MIDI tracks have an LFO, and you can choose which MIDI note a kit starts on.</li>
+<li>A scene can leave a track without a pattern, shown as <code>–</code>.</li>
+<li>To solo a track on Mix, hold <code>HOME</code> and press its black key.</li>
+<li>When your DAW continues from the middle of its song, LOOM-8 starts there too.</li>
+<li>An arp&#x27;s note no longer hangs when you let go of the key.</li>
+</ul>
+<p><strong>On the APC Key 25</strong></p>
+<ul>
+<li>With a kit, the four lower knobs shape the drum you chose: attack, hold, decay and delay.</li>
+<li>With a MIDI track, <code>SHIFT</code> and the four top knobs set its LFO.</li>
+<li>The lights of a kit&#x27;s drums are right whichever MIDI note it starts on.</li>
+</ul>
+<p><strong>In the app</strong></p>
+<ul>
+<li>It shows a track without a pattern as <code>—</code>, and has the names of the new pages.</li>
+</ul>
+<p><a href="https://github.com/gabrii/SPOOL-8/releases/tag/lc-0.38-rc1">Its files and how to install it</a></p>
+</details>
+<details id="v0.35-rc1">
+<summary><h2>0.35-rc1</h2> <time datetime="2026-12-13">December 13, 2026</time></summary>
+<p>The first test version of <strong>LOOM-8 Control</strong>: play <a href="https://github.com/charlesvestal/fm1-loom">LOOM-8</a> on the FM-1 from an Akai APC Key 25 MK2, with an Android phone between them.</p>
+<h3>What it does</h3>
+<ul>
+<li><strong>Play from the APC Key 25.</strong> Its pads, buttons, knobs and keys work the FM-1, and its lights show what the FM-1 is doing.</li>
+<li><strong>See the FM-1 on your phone</strong>, in the FM-1&#x27;s own colors.</li>
+<li><strong>Scenes and patterns on the pads.</strong> Hold one and tap an empty place to copy it there. To delete one, hold it for three seconds and tap it again.</li>
+<li><strong>Write drums on the pads</strong>, step by step, with a light that moves along as they play.</li>
+<li><strong>Shortcuts</strong> to the FM-1&#x27;s Global and Arp pages: <code>SEND</code> and <code>DEVICE</code>.</li>
+<li><strong>USB or Bluetooth.</strong> The app chooses by itself, and if you pull the cable out it goes on over Bluetooth.</li>
+<li><strong>Nothing of LOOM-8 is missing</strong>: its 14 engines, its Bluetooth and its sound over USB are all there.</li>
+</ul>
+<p><a href="https://github.com/gabrii/SPOOL-8/releases/tag/lc-0.35-rc1">Its files and how to install it</a></p>
+</details>
+</div>
+</main>
+<script>
+// a link to one version (changes/#v0.42) opens it
+const show = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); } };
+addEventListener("hashchange", show); show();
+</script>
+<!-- Report an issue: the tab at the side of every page and its dialog, which opens GitHub's page for a new issue with the synth, the
+     device and the firmware's version filled in. tools/make_installer_pages.py puts it at the end of each page, LOOM-8's own too, so its
+     styles are all here. The tab stays within the pages' margins (24px), for it to cover nothing. -->
+<style>
+  .report-tab { position: fixed; right: env(safe-area-inset-right, 0px); top: 50%; translate: 0 -50%; z-index: 3; box-sizing: border-box; width: 21px; margin: 0; padding: .85rem 0;
+                writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; white-space: nowrap; font: 600 .8125rem/1 "Barlow", "Helvetica Neue", Arial, sans-serif;
+                background: var(--card); color: var(--ink); border: 1px solid var(--muted); border-right: 0; border-radius: 9px 0 0 9px; cursor: pointer; }
+  .report-tab::before { content: ""; position: absolute; inset: 0 0 0 -4px; }                                                /* (24px to press) */
+  .report-tab:hover { color: var(--accent); border-color: currentColor; }
+  .report-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+  html:is(.busy, :has(dialog[open])) .report-tab { visibility: hidden; }
+  @media (min-width: 76rem) { .report-tab { width: 32px; font-size: .95rem; } }
+  @media print { .report-tab { display: none; } }
+
+  #report, #report * { box-sizing: border-box; }
+  #report { width: min(30rem, calc(100vw - 32px)); padding: 0; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); color: var(--ink);
+            font: 400 1.0625rem/1.6 "Barlow", "Helvetica Neue", Arial, sans-serif; }
+  #report::backdrop { background: rgb(0 0 0 / .6); }
+  #report form { padding: 1.6rem; }
+  #report h2 { font: 700 1.5rem/1.1 "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 1rem; padding: 0; border: 0; }
+  #report p { margin: 0; max-width: none; text-wrap: pretty; }
+  #report .field { position: relative; margin-top: 1.1rem; }
+  #report .name { display: flex; align-items: center; gap: .5rem; min-height: 1.75rem; margin-bottom: .3rem; }
+  #report label { font-weight: 600; }
+  #report select { appearance: none; display: block; width: 100%; margin: 0; padding: .7rem 2.6rem .7rem .9rem; font: 400 1.0625rem/1.4 "Barlow", "Helvetica Neue", Arial, sans-serif;
+                   color: var(--ink); border: 1px solid var(--muted); border-radius: 10px; text-overflow: ellipsis; cursor: pointer;
+                   background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%238a8a92' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .9rem center / .75rem; }
+  #report select:user-invalid { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+  #report :is(button, select):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  #report .row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 1.6rem; }
+  #report .row button { font: 600 1.0625rem/1.2 "Barlow", "Helvetica Neue", Arial, sans-serif; margin: 0; padding: .85rem 1.3rem; border: 0; border-radius: 10px; background: #ff5caa; color: #101014; cursor: pointer; }
+  #report .row .plain { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--rule); }
+  #report .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* how to find the version: over the fields above it, which are chosen by then, and not over its own */
+  #report .tip { position: relative; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: 0; padding: 0; border: 1px solid var(--muted); border-radius: 50%; background: none; color: var(--ink);
+                 font: 600 1rem/1 "Barlow", "Helvetica Neue", Arial, sans-serif; cursor: help; }
+  #report .tip::before { content: ""; position: absolute; inset: -8px; }
+  #report .told { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(100% + 6px); display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: 1rem; padding: .8rem 1rem .8rem .8rem;
+                  border: 1px solid #4a4a52; border-radius: 12px; background: #000; color: #ebebee; font-size: 1rem; line-height: 1.45; }
+  #report .told::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; }                     /* (for the mouse to go over to it) */
+  #report .told svg { display: block; width: 100%; height: auto; border: 1px solid #34343c; border-radius: 6px; }
+  #report [hidden] { display: none; }
+  @media (max-width: 30rem) { #report .told { grid-template-columns: 6rem minmax(0, 1fr); gap: .8rem; } }
+  @media (hover: none) and (pointer: coarse) { html:has(#report[open]) { overflow: hidden; } }
+</style>
+<button class="report-tab" type="button" aria-haspopup="dialog">Report an issue</button>
+<dialog id="report" aria-labelledby="report-h">
+  <form method="dialog">
+    <h2 id="report-h">Report an issue</h2>
+    <p>Next opens a new issue on GitHub with these filled in. You write the rest there, so you need a GitHub account.</p>
+    <div class="field">
+      <div class="name"><label for="report-synth">Synth</label></div>
+      <select id="report-synth" required>
+        <option value="">Choose…</option>
+        <option value="ours">FM-1 with SPOOL-8</option>
+        <option value="ours">FM-1 with SPOOL-8 SD</option>
+        <option value="other">FM-1 with another firmware</option>
+      </select>
+    </div>
+    <div class="field">
+      <div class="name"><label for="report-place">Where it happened</label></div>
+      <select id="report-place" required>
+        <option value="">Choose…</option>
+        <option>Android phone</option>
+        <option>Android tablet</option>
+        <option>iPhone</option>
+        <option>iPad</option>
+        <option value="Browser app">The app in a computer's browser</option>
+        <option value="FM-1">Only on the FM-1</option>
+        <option value="Website">This website or its installer</option>
+      </select>
+    </div>
+    <div class="field" id="report-ours">
+      <div class="name"><label for="report-version">Firmware version</label><button class="tip" type="button" aria-label="How to find the version" aria-describedby="report-told">?</button></div>
+      <select id="report-version" required>
+        <option value="">Choose…</option>
+        <option>0.47-4</option><option>0.47-3</option><option>0.47-2</option><option>0.47</option><option>0.45</option><option>0.38-rc1</option><option>0.35-rc1</option>
+        <option>I don't know</option>
+      </select>
+      <div class="told" id="report-told" role="tooltip" hidden><svg viewBox="28 24 184 188" aria-hidden="true" font-family="Barlow Semi Condensed, Barlow, sans-serif" font-weight="700"><text x="120" y="61" font-size="32" fill="#ebebee" text-anchor="middle">SPOOL-8</text><g transform="translate(40.5 80) scale(3)"><path d="M0,7.1L0,2.65L0.05,2.13L0.2,1.64L0.45,1.18L0.78,0.78L1.18,0.45L1.64,0.2L2.13,0.05L2.65,0L2.65,0L4.22,0.01L5.8,0.05L7.37,0.11L8.94,0.19L10.52,0.29L12.09,0.41L13.66,0.55L15.24,0.69L16.81,0.84L18.38,1L19.96,1.16L21.53,1.31L23.1,1.45L24.68,1.59L26.25,1.71L27.82,1.81L29.4,1.89L30.97,1.95L32.55,1.99L34.12,2L35.69,1.99L37.27,1.95L38.84,1.89L40.41,1.81L41.99,1.71L43.56,1.59L45.13,1.45L46.71,1.31L48.28,1.16L49.85,1L51.43,0.84L53,0.69L53,2.19L51.43,2.34L49.85,2.5L48.28,2.66L46.71,2.81L45.13,2.95L43.56,3.09L41.99,3.21L40.41,3.31L38.84,3.39L37.27,3.45L35.69,3.49L34.12,3.5L32.55,3.49L30.97,3.45L29.4,3.39L27.82,3.31L26.25,3.21L24.68,3.09L23.1,2.95L21.53,2.81L19.96,2.66L18.38,2.5L16.81,2.34L15.24,2.19L13.66,2.05L12.09,1.91L10.52,1.79L8.94,1.69L7.37,1.61L5.8,1.55L4.22,1.51L2.65,1.5L2.65,1.5L2.43,1.52L2.21,1.59L2.01,1.69L1.84,1.84L1.69,2.01L1.59,2.21L1.52,2.43L1.5,2.65L1.5,7.1Z" fill="#b288ff"/><path d="M2.5,26.1L2.5,27.45L2.55,27.97L2.7,28.46L2.95,28.92L3.28,29.32L3.68,29.65L4.14,29.9L4.63,30.05L5.15,30.1L7.1,30.1L7.1,28.6L5.15,28.6L4.93,28.58L4.71,28.51L4.51,28.41L4.34,28.26L4.19,28.09L4.09,27.89L4.02,27.67L4,27.45L4,26.1Z" fill="#b288ff"/><path d="M9.5,10.1L9.5,8.75L9.55,8.23L9.7,7.74L9.95,7.28L10.28,6.88L10.68,6.55L11.14,6.3L11.63,6.15L12.15,6.1L14.1,6.1L14.1,7.6L12.15,7.6L11.93,7.62L11.71,7.69L11.51,7.79L11.34,7.94L11.19,8.11L11.09,8.31L11.02,8.53L11,8.75L11,10.1Z" fill="#ff5caa"/><path d="M16.5,26.1L16.5,27.45L16.55,27.97L16.7,28.46L16.95,28.92L17.28,29.32L17.68,29.65L18.14,29.9L18.63,30.05L19.15,30.1L21.1,30.1L21.1,28.6L19.15,28.6L18.93,28.58L18.71,28.51L18.51,28.41L18.34,28.26L18.19,28.09L18.09,27.89L18.02,27.67L18,27.45L18,26.1Z" fill="#28ccc0"/><path d="M23.5,10.1L23.5,8.75L23.55,8.23L23.7,7.74L23.95,7.28L24.28,6.88L24.68,6.55L25.14,6.3L25.63,6.15L26.15,6.1L28.1,6.1L28.1,7.6L26.15,7.6L25.93,7.62L25.71,7.69L25.51,7.79L25.34,7.94L25.19,8.11L25.09,8.31L25.02,8.53L25,8.75L25,10.1Z" fill="#f4c83c"/><path d="M30.5,26.1L30.5,27.45L30.55,27.97L30.7,28.46L30.95,28.92L31.28,29.32L31.68,29.65L32.14,29.9L32.63,30.05L33.15,30.1L35.1,30.1L35.1,28.6L33.15,28.6L32.93,28.58L32.71,28.51L32.51,28.41L32.34,28.26L32.19,28.09L32.09,27.89L32.02,27.67L32,27.45L32,26.1Z" fill="#6898ff"/><path d="M37.5,10.1L37.5,8.75L37.55,8.23L37.7,7.74L37.95,7.28L38.28,6.88L38.68,6.55L39.14,6.3L39.63,6.15L40.15,6.1L42.1,6.1L42.1,7.6L40.15,7.6L39.93,7.62L39.71,7.69L39.51,7.79L39.34,7.94L39.19,8.11L39.09,8.31L39.02,8.53L39,8.75L39,10.1Z" fill="#ff8840"/><path d="M44.5,26.1L44.5,27.45L44.55,27.97L44.7,28.46L44.95,28.92L45.28,29.32L45.68,29.65L46.14,29.9L46.63,30.05L47.15,30.1L49.1,30.1L49.1,28.6L47.15,28.6L46.93,28.58L46.71,28.51L46.51,28.41L46.34,28.26L46.19,28.09L46.09,27.89L46.02,27.67L46,27.45L46,26.1Z" fill="#28af50"/><path d="M0,6.1L4,6.1L4,9.1L0,9.1Z" fill="#b288ff"/><path d="M0,12.1L4,12.1L4,15.1L0,15.1Z" fill="#b288ff"/><path d="M0,18.1L4,18.1L4,21.1L0,21.1Z" fill="#b288ff"/><path d="M0,24.1L4,24.1L4,27.1L0,27.1Z" fill="#b288ff"/><path d="M7,9.1L11,9.1L11,12.1L7,12.1Z" fill="#ff5caa"/><path d="M7,15.1L11,15.1L11,18.1L7,18.1Z" fill="#ff5caa"/><path d="M7,21.1L11,21.1L11,24.1L7,24.1Z" fill="#ff5caa"/><path d="M7,27.1L11,27.1L11,30.1L7,30.1Z" fill="#ff5caa"/><path d="M14,6.1L18,6.1L18,9.1L14,9.1Z" fill="#28ccc0"/><path d="M14,12.1L18,12.1L18,15.1L14,15.1Z" fill="#28ccc0"/><path d="M14,18.1L18,18.1L18,21.1L14,21.1Z" fill="#28ccc0"/><path d="M14,24.1L18,24.1L18,27.1L14,27.1Z" fill="#28ccc0"/><path d="M21,9.1L25,9.1L25,12.1L21,12.1Z" fill="#f4c83c"/><path d="M21,15.1L25,15.1L25,18.1L21,18.1Z" fill="#f4c83c"/><path d="M21,21.1L25,21.1L25,24.1L21,24.1Z" fill="#f4c83c"/><path d="M21,27.1L25,27.1L25,30.1L21,30.1Z" fill="#f4c83c"/><path d="M28,6.1L32,6.1L32,9.1L28,9.1Z" fill="#6898ff"/><path d="M28,12.1L32,12.1L32,15.1L28,15.1Z" fill="#6898ff"/><path d="M28,18.1L32,18.1L32,21.1L28,21.1Z" fill="#6898ff"/><path d="M28,24.1L32,24.1L32,27.1L28,27.1Z" fill="#6898ff"/><path d="M35,9.1L39,9.1L39,12.1L35,12.1Z" fill="#ff8840"/><path d="M35,15.1L39,15.1L39,18.1L35,18.1Z" fill="#ff8840"/><path d="M35,21.1L39,21.1L39,24.1L35,24.1Z" fill="#ff8840"/><path d="M35,27.1L39,27.1L39,30.1L35,30.1Z" fill="#ff8840"/><path d="M42,6.1L46,6.1L46,9.1L42,9.1Z" fill="#28af50"/><path d="M42,12.1L46,12.1L46,15.1L42,15.1Z" fill="#28af50"/><path d="M42,18.1L46,18.1L46,21.1L42,21.1Z" fill="#28af50"/><path d="M42,24.1L46,24.1L46,27.1L42,27.1Z" fill="#28af50"/><path d="M49,9.1L53,9.1L53,12.1L49,12.1Z" fill="#d6b088"/><path d="M49,15.1L53,15.1L53,18.1L49,18.1Z" fill="#d6b088"/><path d="M49,21.1L53,21.1L53,24.1L49,24.1Z" fill="#d6b088"/><path d="M49,27.1L53,27.1L53,30.1L49,30.1Z" fill="#d6b088"/></g><text x="120" y="200" font-size="19" fill="#ebebee" text-anchor="middle">0.47-4</text></svg><p>Turn the FM-1 off and on. The version is on its screen for a moment, under the threads. In 0.47-3 and older, it's after the word CONTROL.</p></div>
+    </div>
+    <div class="row"><button class="plain" type="button">Close</button><button>Next<span class="sr"> (opens GitHub in a new tab)</span></button></div>
+  </form>
+</dialog>
+<script type="module">
+// SPDX-License-Identifier: MPL-2.0
+// Report an issue (report.html): what GitHub's page for a new one opens with, and the device that this page is open on.
+
+/* only what was chosen goes in the address: what happened is written on GitHub. firmware: null if it isn't ours */
+function newIssue(repo, { synth, place, tag, firmware }) {
+  const body = `- **Synth:** ${synth}
+- **Where:** ${place}
+${firmware ? `- **Firmware version:** ${firmware}\n` : ""}
+### What happened
+
+
+
+### What I expected
+
+
+
+### How to make it happen again
+
+1.${" "}
+
+### Photo or video
+
+<!-- Add one here if it helps. -->
+`;
+  return `${repo}/issues/new?title=${encodeURIComponent(`[${tag}] `)}&body=${encodeURIComponent(body)}`;
+}
+
+/* by what the browser says of itself: a phone or a tablet, or "" on a computer, as it may have happened on any device. iPads, and
+   iPhones that ask for computers' pages, say they are a Mac, which has no touch screen; side: the screen's shorter one, in CSS pixels */
+function deviceOf(agent, fingers, side) {
+  if (/iPhone|iPod/.test(agent)) return "iPhone";
+  if (/iPad/.test(agent)) return "iPad";
+  if (/Macintosh/.test(agent) && fingers > 1) return side < 600 ? "iPhone" : "iPad";
+  if (/Android/.test(agent)) return /Mobile/.test(agent) ? "Android phone" : "Android tablet";
+  return "";
+}
+const dialog = document.getElementById("report"), [synth, place, version] = dialog.querySelectorAll("select");
+const tip = dialog.querySelector(".tip"), told = document.getElementById("report-told"), name = (select) => select.selectedOptions[0].text;
+document.querySelector(".report-tab").addEventListener("click", () => {
+  place.value ||= deviceOf(navigator.userAgent, navigator.maxTouchPoints, Math.min(screen.width, screen.height));
+  dialog.showModal();
+});
+dialog.querySelector(".plain").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+/* (another firmware's version isn't one of these) */
+synth.addEventListener("change", () => { document.getElementById("report-ours").hidden = version.disabled = synth.value === "other"; });
+dialog.querySelector("form").addEventListener("submit", () => {
+  open(newIssue("https://github.com/gabrii/SPOOL-8", { synth: name(synth), place: name(place), tag: place.value, firmware: version.disabled ? null : name(version) }), "_blank", "noopener");
+});
+
+/* the "?": under the mouse, with the focus, or pressed (again, or anywhere else: away). Escape closes it first, and then the dialog */
+let was = false;
+const show = (on) => { told.hidden = !on; };
+for (const e of [tip, told]) {
+  e.addEventListener("pointerenter", (ev) => { if (ev.pointerType === "mouse") show(true); });
+  e.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse" && !told.contains(ev.relatedTarget) && !tip.contains(ev.relatedTarget)) show(false); });
+}
+tip.addEventListener("pointerdown", (e) => { was = e.pointerType !== "mouse" && !told.hidden; });
+tip.addEventListener("click", () => { tip.focus(); show(!was); was = false; });          /* (Safari doesn't focus a button that is pressed) */
+tip.addEventListener("focus", () => show(true));
+tip.addEventListener("blur", () => show(false));
+dialog.addEventListener("close", () => show(false));
+dialog.addEventListener("keydown", (e) => { if (e.key === "Escape" && !told.hidden) { e.preventDefault(); show(false); } });
+</script>
+</body>
+</html>

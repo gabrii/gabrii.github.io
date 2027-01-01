@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>SPOOL-8</title>
+<!-- Nothing comes from, or goes to, another server: Compose would fetch a letter it has no font for from Google's -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play and edit SPOOL-8 on the M-VAVE FM-1 from the browser, with an Akai APC Key 25 mk2 or without one.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="app.webmanifest">
+<style>
+html, body, #app { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; touch-action: none; user-select: none }
+#loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center;
+  background: #000; color: #96959c; font: 16px/1.5 system-ui, sans-serif }
+#loading p { margin: 0; max-width: 28em }
+@font-face { font-family: Barlow; font-weight: 500; src: url(composeResources/com.gabrii.spool8.resources/font/barlow_semi_condensed_medium.ttf) }
+@font-face { font-family: Barlow; font-weight: 700; src: url(composeResources/com.gabrii.spool8.resources/font/barlow_semi_condensed_bold.ttf) }
+#handheld { position: fixed; inset: 0; overflow: auto; display: grid; place-items: center; padding: 16px; box-sizing: border-box; font: 500 18px/1.45 Barlow, system-ui, sans-serif }
+#handheld:focus { outline: none }
+#handheld[hidden] { display: none }
+#handheld > div { box-sizing: border-box; width: 100%; max-width: 380px; padding: 26px 22px 24px; border: 2px solid #3a3a42; border-radius: 18px; background: #1a1d21; color: #b4b3ba }
+#handheld svg { display: block; width: 54px; margin-bottom: 20px }
+#handheld h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; line-height: 1.15; color: #ebebee }
+#handheld p { margin: 0 0 22px; text-wrap: balance }
+#handheld a { display: block; padding: 13px; border-radius: 10px; background: #28ccc0; color: #101014; font-weight: 700; font-size: 20px; line-height: 1.2; text-align: center; text-decoration: none }
+#handheld .or { display: flex; align-items: center; gap: 14px; margin: 18px 0 14px }
+#handheld .or::before, #handheld .or::after { content: ""; flex: 1; height: 2px; background: #3a3a42 }
+#handheld .or + p { margin: 0; text-align: center }
+#handheld b { color: #ebebee; font-weight: 700; white-space: nowrap; -webkit-user-select: text; user-select: text }
+#handheld a:focus-visible { outline: 3px solid #ebebee; outline-offset: 3px }
+</style>
+<div id="app"></div>
+<div id="loading"><p>Loading SPOOL-8…</p></div>
+<div id="handheld" role="alertdialog" aria-modal="true" aria-labelledby="get" aria-describedby="why" tabindex="-1" hidden>
+  <div>
+    <svg viewBox="3 1 18 22" aria-hidden="true"><rect x="5" y="3" width="14" height="18" fill="#ff5caa"/><rect x="5" y="6" width="14" height="15" fill="#28ccc0"/><rect x="5" y="8" width="14" height="13" fill="#f4c83c"/><rect x="5" y="10" width="14" height="11" fill="#6898ff"/><rect x="5" y="12" width="14" height="9" fill="#ff8840"/><rect x="5" y="14" width="14" height="7" fill="#28af50"/><rect x="5" y="16" width="14" height="5" fill="#b288ff"/><rect x="5" y="18" width="14" height="3" fill="#d6b088"/><rect x="3" y="1" width="18" height="3" rx="1.2" fill="#ebebee"/><rect x="3" y="20" width="18" height="3" rx="1.2" fill="#ebebee"/></svg>
+    <h1 id="get">Use the app instead</h1>
+    <p id="why">The browser version is only for computers.</p>
+    <a href="https://gabrii.com/spool/#app">Get the app</a>
+    <div class="or">or</div>
+    <p>Use <b>gabrii.com/spool/app</b> on your computer</p>
+  </div>
+</div>
+<script>
+// What this phone or tablet runs, or "" on a computer, by what the browser says it is, how many fingers its screen takes and
+// whether a finger is what it is used with. An iPad says that it's a Mac, whose screens take none, and an Android tablet that
+// asks for computers' pages that it's Linux. (tests/host/browser_app_page_test.mjs)
+function handheld(agent, fingers, byFinger) {
+  if (/Android/.test(agent) || /X11; Linux/.test(agent) && fingers > 0 && byFinger) return "Android";
+  if (/iPhone|iPod|iPad/.test(agent) || /Macintosh/.test(agent) && fingers > 0) return "iOS";
+  return "";
+}
+// There the app is what to use, and this one isn't even loaded
+const device = handheld(navigator.userAgent, navigator.maxTouchPoints, matchMedia("(pointer: coarse)").matches);
+if (device) {
+  document.querySelector("#handheld a").textContent = `Get the ${device} app`;
+  document.getElementById("loading").remove();
+  document.getElementById("handheld").hidden = false;
+  document.getElementById("handheld").focus();
+} else {
+  const app = document.createElement("script");
+  app.src = "spool8.js";
+  document.body.append(app);
+}
+// The right button holds a pad
+addEventListener("contextmenu", e => e.preventDefault());
+// A browser that can't run it says so here, not with a black page
+for (const wrong of ["error", "unhandledrejection"]) addEventListener(wrong, () => {
+  const p = document.querySelector("#loading p");
+  if (p) p.textContent = "SPOOL-8 didn't start. It needs a newer browser: a current Chrome or Edge can link to the FM-1 too.";
+});
+// Kept in the browser, so that it opens without a network too (sw.js)
+if (!device && "serviceWorker" in navigator) addEventListener("load", () => setTimeout(async () => {
+  await navigator.serviceWorker.register("sw.js");
+  const kept = await caches.open("spool8");
+  const used = [location.href.split(/[?#]/)[0], ...performance.getEntriesByType("resource").map(e => e.name).filter(n => n.startsWith("http"))];
+  for (const old of await kept.keys()) if (old.url.endsWith(".wasm") && !used.includes(old.url)) await kept.delete(old);
+  for (const url of used) if (!await kept.match(url)) await kept.add(url).catch(() => {});
+}, 4000));
+</script>
+</html>

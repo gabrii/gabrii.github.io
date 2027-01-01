@@ -1,7 +1,7 @@
 {
-  "name": "LOOM-8 Control",
-  "short_name": "LOOM-8",
-  "description": "Play and edit LOOM-8 on the M-VAVE FM-1",
+  "name": "SPOOL-8",
+  "short_name": "SPOOL-8",
+  "description": "Play and edit SPOOL-8 on the M-VAVE FM-1",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
