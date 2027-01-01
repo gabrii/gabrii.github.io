@@ -52,7 +52,34 @@ body { padding-top: 0; }
 <h1>What's new</h1>
 <p>Choose a version to see what changed. To get the latest one, <a href="../#install">install LOOM-8 Control</a>. Each one also has what was new in LOOM-8 up to then, which is on <a href="https://charlesvestal.github.io/fm1-loom/changes/">LOOM-8's own page</a>.</p>
 <div class="changes">
-<details id="v0.47-2" open>
+<details id="v0.47-3" open>
+<summary><h2>0.47-3</h2> <time datetime="2027-01-01">January 1, 2027</time></summary>
+<p>Play bigger songs before the FM-1 runs out of breath. This version makes LOOM-8&#x27;s <strong>sound about a third lighter to run</strong>, fixes a crash when an effect is changed while it plays, and makes the <strong>app quicker to get around</strong>.</p>
+<h3>New since 0.47-2</h3>
+<p><strong>More notes at once</strong></p>
+<ul>
+<li>The engines, drums, effects and sequencer do the same work in about a third less time. On an FM-1, the three densest test songs went from 67.5 to 44.2 % of the time there is.</li>
+<li>So more plays together before the FM-1 has to cut voices. A test song that brought LOOM-8 0.47 down to 8 voices, with gaps in the sound, now plays with all 16.</li>
+<li>Your projects sound the same.</li>
+</ul>
+<p><strong>Fixes on the FM-1</strong></p>
+<ul>
+<li>Changing the Master FX to a delay while it played could crash the FM-1, if the delay&#x27;s smear was up.</li>
+<li>Changing a send&#x27;s effect while it plays no longer cuts every voice, clicks or lets out a burst of noise.</li>
+<li>Juno no longer plays a wrong sample now and then.</li>
+</ul>
+<p><strong>In the app</strong></p>
+<ul>
+<li>Beside the FM-1&#x27;s screen there is a tab for each page. Tap one, or swipe over the screen for the next.</li>
+<li>Tap the header to change what it says: the button, the page, the preset and the engine each open a list.</li>
+<li>Solo and mute are on every track, on phones too.</li>
+<li>On small phones, Devices no longer cuts off its RESCAN button.</li>
+<li>Settings has a link to the <a href="https://gabrii.com/loom/privacy/">privacy policy</a>: the app collects nothing.</li>
+</ul>
+<p>Coming from a version before 0.47? Read <a href="#v0.47">its notes</a> too: some saved steps may sound different.</p>
+<p><a href="https://github.com/gabrii/fm1-loom-control/releases/tag/lc-0.47-3">Its files and how to install it</a></p>
+</details>
+<details id="v0.47-2">
 <summary><h2>0.47-2</h2> <time datetime="2026-12-31">December 31, 2026</time></summary>
 <p>See your FM-1&#x27;s screen in the app, sharp at any size. This version adds the <strong>screen mirror</strong>, and fixes an undo that could hang the FM-1.</p>
 <h3>New since 0.47</h3>
